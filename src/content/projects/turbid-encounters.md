@@ -27,9 +27,9 @@ Piloting an underwater drone, we produced extensive photogrammetric data. Follow
 
 ## Experiments
 
-- **Sonic markers** — what if photogrammetry markers were sonic rather than visual? Bone-conducting buoys transmit underwater audio directly into the head.
-- **Drift and inertia** — body movement introduces drift into live photogrammetry visuals.
-- **Dispersed vision** — footsteps and vibrations scatter the Gaussian splats, blurring the object being observed.
+- **Sonic markers** - what if photogrammetry markers were sonic rather than visual? Bone-conducting buoys transmit underwater audio directly into the head.
+- **Drift and inertia** - body movement introduces drift into live photogrammetry visuals.
+- **Dispersed vision** - footsteps and vibrations scatter the Gaussian splats, blurring the object being observed.
 
 ## The headpiece
 

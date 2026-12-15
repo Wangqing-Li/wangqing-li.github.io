@@ -27,7 +27,7 @@ const lastYear = (y: string) => (String(y).match(/\d{4}/g) ?? [String(y)]).pop()
           <Tag class="wg__card" href={href} data-open={opens ? p.id : undefined}
                target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}>
             <div class="wg__media" data-media={p.id}>
-              <Media style={d.coverStyle} src={d.cover} alt={d.title} ratio="auto" />
+              <Media style={d.coverStyle} src={d.cover} video={d.video} alt={d.title} ratio="auto" />
             </div>
             {d.tags[0] && <span class="wg__tag">{d.tags[0]}</span>}
             <p class="wg__title">{d.title}_{lastYear(d.year)}{ext && <span aria-hidden="true"> ↗</span>}</p>
@@ -37,7 +37,7 @@ const lastYear = (y: string) => (String(y).match(/\d{4}/g) ?? [String(y)]).pop()
     })}
   </ul>
 </section>
-{withPage.map((p, i) => <ProjectSheet project={p} next={withPage[(i + 1) % withPage.length]} />)}
+{withPage.map((p) => <ProjectSheet project={p} />)}
 
 <style>
   .wg { position: relative; z-index: 1; padding: 2.5vw 2.083vw 3.5vw; font-family: 'Syne', var(--font-body); }

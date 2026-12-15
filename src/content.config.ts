@@ -17,10 +17,13 @@ const projects = defineCollection({
     team: z.string().optional(),
     tools: z.string().optional(),
     summary: z.string(),                // short paragraph in the left column of the pop-up
+    statement: z.string().optional(),   // big opening text of the case page; *words* in stars are highlighted
+    credits: z.array(z.string()).default([]), // e.g. 'UI/UE design: Kengkeng Li'
     tags: z.array(z.string()).default([]), // small tags under the one-liner
     tint: z.string().optional(),        // page colour while this project is on screen
-    cover: z.string().optional(),       // image path, e.g. /images/lincoln/cover.jpg
-    coverStyle: z.enum(['image', 'cockpit', 'turbid', 'soon']).default('image'),
+    cover: z.string().optional(),       // image path, e.g. /images/lincoln/cover.jpg (poster for a video)
+    video: z.string().optional(),       // looping cover film, e.g. /video/ford-hmi-cover.mp4
+    coverStyle: z.enum(['image', 'video', 'cockpit', 'turbid', 'soon']).default('image'),
     link: z.string().optional(),        // external link (project site, post…)
     linkLabel: z.string().optional(),
     hasPage: z.boolean().default(true), // false = card only, no case page yet

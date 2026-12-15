@@ -3,13 +3,13 @@ import Base from '../layouts/Base.astro';
 
 const facts = [
   { label: 'Now', text: 'MA Interaction Design, Zurich University of the Arts (ZHdK). Looking for an internship from spring 2027 in interaction design, product design or design engineering.' },
-  { label: 'Before', text: 'Accenture — Senior UX Designer, Automotive HMI (2021–2025) · Publicis — UI Designer (2018–2021) · Up Branding — UI Designer (2017–2018)' },
-  { label: 'Recognition', text: 'Ars Electronica Campus Award 2026 — Shortlist · Healthathon 2026 — Winner · National Postgraduate Scholarship' },
+  { label: 'Before', text: 'Accenture - Senior UX Designer, Automotive HMI (2021–2025) · Publicis - UI Designer (2018–2021) · Up Branding - UI Designer (2017–2018)' },
+  { label: 'Recognition', text: 'Ars Electronica Campus Award 2026 - Shortlist · Healthathon 2026 - Winner · National Postgraduate Scholarship' },
   { label: 'Toolkit', text: 'Figma, design systems, user research and usability testing · Arduino, ESP32, sensors, rapid prototyping' },
 ];
 ---
-<Base title="About — Wangqing Li">
-  <section class="wrap about">
+<Base title="About - Wangqing Li">
+  <section class="about">
     <p class="about__lead">
       I started in visual and UI design, spent seven years shaping car‑buying
       platforms and in‑car interfaces for global brands, and moved to Zurich to
@@ -27,9 +27,9 @@ const facts = [
 </Base>
 
 <style>
-  .about { padding-top: clamp(140px, 14vw, 220px); padding-bottom: 96px; }
-  .about__lead { font-family: var(--font-display); font-size: clamp(24px, 3vw, 36px); line-height: 1.25; letter-spacing: -0.02em; max-width: 30ch; margin: 0 0 56px; }
-  .about__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 48px; border-top: 1px solid var(--line); padding-top: 28px; }
+  .about { padding: clamp(140px, 14vw, 220px) 2.083vw 96px; font-family: 'Syne', var(--font-body); }
+  .about__lead { font-family: 'Syne', var(--font-display); font-size: clamp(24px, 3vw, 36px); line-height: 1.25; letter-spacing: -0.02em; max-width: 30ch; margin: 0 0 56px; }
+  .about__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 1.042vw; border-top: 1px solid var(--line); padding-top: 28px; }
   .about__cols p:not(.label) { margin: 6px 0 0; color: var(--muted); }
   @media (max-width: 760px) { .about__cols { grid-template-columns: 1fr; } }
 </style>

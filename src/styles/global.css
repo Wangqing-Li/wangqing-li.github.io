@@ -1,11 +1,11 @@
 /* ------------------------------------------------------------
-   Design tokens — change colours and fonts here
+   Design tokens - change colours and fonts here
    ------------------------------------------------------------ */
 :root {
   --bg: #ffffff;          /* white page background */
   --surface: #f3f1ee;     /* card placeholders */
   --ink: #000000;         /* main text, near-black navy */
-  --muted: #6b4f63;       /* secondary text */
+  --muted: #6e6e73;       /* secondary text, grey */
   --line: rgba(7, 8, 31, 0.16); /* hairlines */
   --accent: #fc6330;      /* persimmon orange */
   --accent-soft: #ffd0bd;
@@ -23,7 +23,7 @@
 
   --max: 1240px;
   --gutter: clamp(20px, 4vw, 48px);
-  --radius: 14px;
+  --radius: 8px;
 }
 
 :root { color-scheme: light; }

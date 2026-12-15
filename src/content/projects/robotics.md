@@ -10,5 +10,5 @@ summary: A hands-on project about how people and robots sense each other. In pro
 tags: ['Robotics']
 coverStyle: soon
 hasPage: false
-draft: true   # hidden until we decide the concept — set to false to show it
+draft: true   # hidden until we decide the concept - set to false to show it
 ---
