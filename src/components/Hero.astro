@@ -15,10 +15,10 @@
     <p class="home__route">Beijing → Shanghai → Zürich</p>
   </div>
 
-  <h1 class="home__name" aria-label="Kengkeng Li — Hi, I’m Wangqing, most people call me Kengkeng">
+  <h1 class="home__name" aria-label="Kengkeng Li — Hi, I’m Wangqing, friends call me Kengkeng">
     <span class="home__first" aria-hidden="true">Kengkeng</span>
     <span class="home__hi" aria-hidden="true">
-      <span class="home__hi-text">Hi, I’m Wangqing - most people call me</span>
+      <span class="home__hi-text">Hi, I’m Wangqing - friends call me</span>
       <span class="home__hi-rule"></span>
     </span>
     <span class="home__last" aria-hidden="true">Li</span>
@@ -29,13 +29,18 @@
   .home {
     position: relative;
     height: 77.78svh; min-height: max(520px, 40vw);   /* 840 of 1080 */
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
     font-family: 'Syne', var(--font-body);
   }
 
-  /* --- sun (unchanged technique, paler yellow on white) --- */
+  /* hairline at the bottom of the hero, drawn above the sun */
+  .home::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+    height: 1px; background: rgba(0, 0, 0, 0.1);
+  }
+
+  /* --- sun (same technique, paler yellow on white); centre a little below the hairline --- */
   .home__sun {
-    position: absolute; top: 55vh; right: 0; z-index: 0;
+    position: absolute; top: calc(100% - 25vw + 3vw); right: 0; z-index: 0;
     width: 50vw; height: 50vw;
     border-radius: 100%;
     background: var(--sun);
