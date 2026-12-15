@@ -1,42 +1,6 @@
 ---
-// Work / Exploration list: every project fills one screen, the page snaps
-// from project to project and the background takes each project's colour
-// (after dominicespinosa.com/ux-design). Case studies open as sheets.
-import { getCollection } from 'astro:content';
-import ProjectCard from './ProjectCard.astro';
-import ProjectSheet from './ProjectSheet.astro';
-
-interface Props { section: 'work' | 'exploration'; }
-const { section } = Astro.props;
-const list = (await getCollection('projects', (p) => !p.data.draft && p.data.section === section))
-  .sort((a, b) => (a.data.size === b.data.size ? a.data.order - b.data.order : a.data.size === 'feature' ? -1 : 1));
-const withPage = list.filter((p) => p.data.hasPage);
+// Case-study sheets: open with a FLIP from the card image, close back into it.
 ---
-{list.map((p, i) => <ProjectCard project={p} index={i} />)}
-{withPage.map((p, i) => <ProjectSheet project={p} next={withPage[(i + 1) % withPage.length]} />)}
-
-<style is:global>
-  /* snap a whole screen at a time on these pages */
-  html:has(.pp) { scroll-snap-type: y mandatory; }
-  .snap { scroll-snap-align: start; scroll-snap-stop: always; }
-  body { background: var(--page-bg, var(--bg)); transition: background-color 0.6s ease; }
-</style>
-
-<script>
-  // Page colour follows the section that fills most of the screen.
-  const sections = [...document.querySelectorAll<HTMLElement>('.snap[data-tint]')];
-  const setTint = (c: string) => {
-    document.documentElement.style.setProperty('--page-bg', c);
-    document.body.style.backgroundColor = c;
-  };
-  if (sections.length) {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) setTint((e.target as HTMLElement).dataset.tint!);
-    }, { threshold: 0.55 });
-    sections.forEach((s) => io.observe(s));
-  }
-</script>
-
 <script>
   // Opening: the card's image flies into the big image slot on the right
   // (FLIP), the text column and the rest fade in. Closing reverses it.
@@ -45,7 +9,7 @@ const withPage = list.filter((p) => p.data.hasPage);
   let current: HTMLElement | null = null;
 
   const cardMedia = (id: string) =>
-    document.querySelector<HTMLElement>(`.pp__frame[data-open="${id}"]`);
+    document.querySelector<HTMLElement>(`[data-media="${id}"], .pp__frame[data-open="${id}"]`);
 
   const flip = (el: HTMLElement, from: DOMRect, reverse = false) => {
     const to = el.getBoundingClientRect();

@@ -1,0 +1,75 @@
+---
+// Home project rows (Figma layout grid: 3 columns, 40px margin, 20px gutter;
+// cards 600×287, radius 8). Cards with a case study open it as a sheet.
+import { getCollection } from 'astro:content';
+import Media from './Media.astro';
+import ProjectSheet from './ProjectSheet.astro';
+
+interface Props { section: 'work' | 'exploration'; label: string; }
+const { section, label } = Astro.props;
+const list = (await getCollection('projects', (p) => !p.data.draft && p.data.section === section))
+  .sort((a, b) => (a.data.size === b.data.size ? a.data.order - b.data.order : a.data.size === 'feature' ? -1 : 1));
+const withPage = list.filter((p) => p.data.hasPage);
+// "2024 – 2025" → "2025": the card shows the year it shipped
+const lastYear = (y: string) => (String(y).match(/\d{4}/g) ?? [String(y)]).pop();
+---
+<section class="wg" id={section}>
+  <h2 class="wg__label">{label}</h2>
+  <ul class="wg__grid">
+    {list.map((p) => {
+      const d = p.data;
+      const opens = d.hasPage;
+      const href = opens ? `#${p.id}` : d.link;
+      const ext = !opens && !!d.link;
+      const Tag = href ? 'a' : 'div';
+      return (
+        <li>
+          <Tag class="wg__card" href={href} data-open={opens ? p.id : undefined}
+               target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}>
+            <div class="wg__media" data-media={p.id}>
+              <Media style={d.coverStyle} src={d.cover} alt={d.title} ratio="auto" />
+            </div>
+            {d.tags[0] && <span class="wg__tag">{d.tags[0]}</span>}
+            <p class="wg__title">{d.title}_{lastYear(d.year)}{ext && <span aria-hidden="true"> ↗</span>}</p>
+          </Tag>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+{withPage.map((p, i) => <ProjectSheet project={p} next={withPage[(i + 1) % withPage.length]} />)}
+
+<style>
+  .wg { position: relative; z-index: 1; padding: 2.5vw 2.083vw 3.5vw; font-family: 'Syne', var(--font-body); }
+  .wg__label { font-family: 'Syne', var(--font-body); font-weight: 400; font-size: max(17px, 1.25vw); line-height: 1.2; letter-spacing: 0; margin: 0 0 0.625vw; }
+  .wg__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.042vw; }
+  /* 16:9 cover with the words on it (after cody.co.nz): tag top-left, title bottom-left */
+  .wg__card {
+    position: relative; display: block; aspect-ratio: 16 / 9;
+    border-radius: 8px; overflow: hidden; isolation: isolate;
+    text-decoration: none; color: #fff; background: var(--surface);
+  }
+  .wg__media { position: absolute; inset: 0; z-index: -2; transition: transform 0.8s cubic-bezier(0.32, 0.08, 0.24, 1); }
+  .wg__media :global(.media) { height: 100%; border-radius: 0; }
+  .wg__card::after {   /* soft shade so the white words read on any image */
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.5) 100%);
+  }
+  a.wg__card:hover .wg__media { transform: scale(1.035); }
+
+  .wg__tag {
+    position: absolute; top: max(12px, 1.25vw); left: max(12px, 1.25vw);
+    padding: 0.55em 1em; border-radius: 999px;
+    font-size: max(12px, 0.83vw); line-height: 1.2; font-weight: 500;
+    background: rgba(40, 40, 40, 0.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .wg__title {
+    position: absolute; left: max(14px, 1.46vw); right: max(14px, 1.46vw); bottom: max(12px, 1.25vw);
+    margin: 0; font-size: max(15px, 1.25vw); font-weight: 500; line-height: 1.2;
+  }
+
+  @media (max-width: 900px) {
+    .wg { padding: 32px 20px; }
+    .wg__grid { grid-template-columns: 1fr; gap: 28px; }
+  }
+</style>

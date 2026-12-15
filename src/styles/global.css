@@ -2,14 +2,16 @@
    Design tokens — change colours and fonts here
    ------------------------------------------------------------ */
 :root {
-  --bg: #ffbcd8;          /* pink page background */
-  --surface: #ffd3e6;     /* cards, slightly lighter pink */
-  --ink: #07081f;         /* main text, near-black navy */
+  --bg: #ffffff;          /* white page background */
+  --surface: #f3f1ee;     /* card placeholders */
+  --ink: #000000;         /* main text, near-black navy */
   --muted: #6b4f63;       /* secondary text */
   --line: rgba(7, 8, 31, 0.16); /* hairlines */
   --accent: #fc6330;      /* persimmon orange */
   --accent-soft: #ffd0bd;
-  --sun: #ecdcab;         /* butter yellow */
+  --sun: #fff6c3;         /* pale butter yellow */
+  --brown: #925946;       /* persimmon calyx */
+  --orange: #ff6b36;      /* persimmon skin */
   --dark: #070b14;        /* dark media blocks (HMI) */
   --ink-2: #2a2438;       /* long-form body text */
   --pill: #07081f;        /* top toggle bar */

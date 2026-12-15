@@ -1,12 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import SheetScript from '../components/SheetScript.astro';
 ---
-<Base minimalNav>
+<Base>
   <Hero />
+  <WorkGrid section="work" label="Digital" />
+  <WorkGrid section="exploration" label="Physical" />
+  <SheetScript />
 </Base>
 
 <style is:global>
-  /* the home page is a single screen */
-  @media (min-height: 600px) and (min-width: 761px) { html:has(.home) { overflow: hidden; } }
+  html:has(.home) { overflow-x: hidden; }
 </style>

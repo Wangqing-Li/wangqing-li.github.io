@@ -1,43 +1,45 @@
 ---
-// Top bar. Inner pages: persimmon + page links on the left, icons on
-// the right. Home (minimal): icons only — the links sit lower on the page.
-import SiteNav from './SiteNav.astro';
-const { minimal = false } = Astro.props;
+// Top bar (Figma "Slide 16:9 - 4", 1920 frame, 1vw = 19.2px):
+// persimmon = home, "Information" = about, icons on the right.
+import Persimmon from './Persimmon.astro';
+const path = Astro.url.pathname.replace(/\/index\.html$/, '/');
+const onAbout = path.startsWith('/about');
 ---
-<header class:list={['nav', { 'nav--minimal': minimal }]}>
-  {!minimal && <SiteNav class="nav__site" />}
+<header class="nav">
+  <a class="nav__home" href="/" aria-label="Home"><Persimmon /></a>
+  <a class:list={['nav__link', { 'is-active': onAbout }]} href="/about" aria-current={onAbout ? 'page' : undefined}>Information</a>
 
   <div class="nav__social">
-    <a href="mailto:ukdreamkmm@gmail.com" aria-label="Email ukdreamkmm@gmail.com" title="ukdreamkmm@gmail.com">
-      <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-    </a>
     <a href="https://www.instagram.com/li_kengkeng/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
       <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
     </a>
     <a href="https://www.linkedin.com/in/wangqing-li/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
       <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10.5v6M8 7.6v.1M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.6v3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
     </a>
+    <a href="mailto:ukdreamkmm@gmail.com" aria-label="Email ukdreamkmm@gmail.com" title="ukdreamkmm@gmail.com">
+      <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    </a>
   </div>
 </header>
 
 <style>
   .nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 30;
-    height: 104px;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 11vw 0 3.4vw;
-    pointer-events: none;
+    position: absolute; top: 0; left: 0; right: 0; z-index: 30;
+    display: flex; align-items: center;
+    padding: max(24px, 2.4vw) max(20px, 2.083vw) 0;   /* 46px top, 40px sides on the frame */
+    font-family: 'Syne', var(--font-body);
   }
-  .nav > * { pointer-events: auto; }
-  .nav :global(.nav__site) { --persimmon: 3.4vw; --link-size: clamp(16px, 1.2vw, 24px); gap: 3vw; }
-  .nav--minimal { position: absolute; height: 16vh; justify-content: flex-end; }
-
-  .nav__social { display: flex; gap: 3.3vw; margin-left: auto; }
-  .nav__social a { width: clamp(24px, 1.76vw, 37px); height: clamp(24px, 1.76vw, 37px); display: grid; place-items: center; color: var(--ink); transition: color 0.2s; }
-  .nav__social a:hover { color: var(--accent); }
-
-  @media (max-width: 760px) {
-    .nav { padding: 0 16px; height: 72px; }
-    .nav__social { gap: 14px; }
+  .nav__home { width: max(40px, 2.92vw); transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }  /* 56px */
+  .nav__home:hover, .nav__home:focus-visible { transform: rotate(-14deg) scale(1.08); }
+  .nav__link {
+    margin-left: max(22px, 1.67vw);                   /* 32px gap after the persimmon */
+    font-weight: 500; font-size: max(15px, 1.04vw);   /* 20px */
+    color: rgba(146, 89, 70, 0.45); text-decoration: none;
+    transition: color 0.2s;
   }
+  .nav__link:hover, .nav__link:focus-visible, .nav__link.is-active { color: var(--brown); }
+
+  .nav__social { display: flex; gap: max(18px, 2.45vw); margin-left: auto; }
+  .nav__social a { width: max(22px, 1.35vw); height: max(22px, 1.35vw); display: grid; place-items: center; color: var(--ink); transition: color 0.2s; }
+  .nav__social a:hover { color: var(--orange); }
 </style>

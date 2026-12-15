@@ -5,10 +5,8 @@ import '@fontsource/syne/700.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 
-interface Props { title?: string; description?: string; minimalNav?: boolean; noNav?: boolean; }
+interface Props { title?: string; description?: string; }
 const {
-  minimalNav = false,
-  noNav = false,
   title = 'Wangqing (Kengkeng) Li — UX & Interaction Designer',
   description = 'UX and interaction designer in Zurich, working between screens and bodies: automotive HMI, embodied interaction and sensor prototyping.',
 } = Astro.props;
@@ -26,7 +24,8 @@ const {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   </head>
   <body>
-    {!noNav && <Nav minimal={minimalNav} />}
+    <Nav />
     <main><slot /></main>
   </body>
 </html>
+
