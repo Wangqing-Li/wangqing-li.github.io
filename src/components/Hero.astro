@@ -1,0 +1,161 @@
+---
+// Home: one centred statement, with draggable keyword pills that fall
+// and pile up at the bottom (layout after xhulia.com).
+import Eyes from './Eyes.astro';
+
+// Edit the pills here: text, colour and a small icon.
+const pills = [
+  { t: 'Automotive HMI', c: '#9cc3ff', i: '◐' },
+  { t: 'Embodied interaction', c: '#ffd23f', i: '✋' },
+  { t: 'Sensor prototyping', c: '#5ad6a0', i: '⌁' },
+  { t: 'Design systems', c: '#c9b8ff', i: '▦' },
+  { t: 'User research', c: '#ff8a5b', i: '◎' },
+  { t: 'Haptics', c: '#ffc2e2', i: '≋' },
+  { t: 'Arduino · ESP32', c: '#d8f59a', i: '⚙' },
+  { t: '3D configurators', c: '#ffffff', i: '⬡' },
+  { t: 'Ars Electronica 2026', c: '#2c56e6', i: '★', light: true },
+];
+const dots = [
+  { c: '#ffd23f', i: '✳' }, { c: '#9cc3ff', i: '◔' }, { c: '#ff8a5b', i: '✎' },
+  { c: '#c9b8ff', i: '◉' }, { c: '#ffffff', i: '✦' }, { c: '#5ad6a0', i: '❖' },
+];
+---
+<section class="hero">
+  <div class="hero__center">
+    <p class="hero__hello">Hello <Eyes size={22} class="hero__eyes" /> I’m Wangqing</p>
+    <h1 class="hero__title">I design interfaces<br />you can <em>feel</em> — on screens,<br />in cars, on the body.</h1>
+    <p class="hero__sub">
+      Seven years designing <b>automotive HMI</b> and car‑buying platforms,<br />
+      now studying <b>embodied interaction</b> at ZHdK.
+    </p>
+  </div>
+
+  <a class="hero__more" href="/work">↓ Projects (2017 – 26) ↓</a>
+
+  <div class="world" id="world" aria-hidden="true">
+    {pills.map((p) => (
+      <span class:list={['body', 'pill-tag', { light: p.light }]} style={`background:${p.c}`}>{p.t}<i>{p.i}</i></span>
+    ))}
+    {dots.map((d) => (<span class="body dot" style={`background:${d.c}`}>{d.i}</span>))}
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    height: calc(100svh - 72px);
+    min-height: 560px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    overflow: hidden;
+    text-align: center;
+    padding: 0 var(--gutter) 18vh;
+  }
+  .hero__center { position: relative; z-index: 1; pointer-events: none; }
+  .hero__center * { pointer-events: auto; }
+  .hero__hello { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 17px; margin: 0 0 18px; }
+  .hero__title {
+    font-family: 'Instrument Serif', Georgia, serif; font-weight: 400;
+    font-size: clamp(44px, min(6.4vw, 8.6vh), 96px);
+    line-height: 1.02; letter-spacing: -0.02em;
+    margin: 0 0 22px;
+  }
+  .hero__title em { font-style: italic; color: var(--accent); }
+  .hero__sub { color: var(--muted); font-size: clamp(15px, 1.25vw, 18px); line-height: 1.5; margin: 0; }
+  .hero__sub b { color: var(--ink); font-weight: 600; }
+  .hero__more {
+    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 1;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+  }
+  .hero__more:hover { color: var(--accent); }
+
+  /* physics layer */
+  .world { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .body {
+    position: absolute; left: 0; top: 0;
+    pointer-events: auto; cursor: grab; user-select: none; touch-action: none;
+    will-change: transform; visibility: hidden;
+    box-shadow: 0 2px 0 rgba(13, 23, 38, 0.08), 0 8px 20px rgba(13, 23, 38, 0.08);
+    color: #0d1726;
+  }
+  .body:active { cursor: grabbing; }
+  .pill-tag {
+    display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
+    height: 56px; padding: 0 26px; border-radius: 999px;
+    font-family: var(--font-mono); font-size: 15px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .pill-tag i { font-style: normal; font-size: 17px; }
+  .pill-tag.light { color: #fff; }
+  .dot { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; }
+  @media (max-width: 760px) {
+    .pill-tag { height: 44px; padding: 0 18px; font-size: 12px; }
+    .dot { width: 40px; height: 40px; font-size: 15px; }
+  }
+</style>
+
+<script>
+  import Matter from 'matter-js';
+  const { Engine, Bodies, Body, Composite, Mouse, MouseConstraint, Events, Runner } = Matter;
+
+  const world = document.getElementById('world');
+  if (world) {
+    const els = [...world.querySelectorAll<HTMLElement>('.body')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let engine: Matter.Engine, runner: Matter.Runner, bodies: Matter.Body[] = [], walls: Matter.Body[] = [];
+    let cleanup = () => {};
+
+    const build = () => {
+      cleanup();
+      if (engine) { Runner.stop(runner); Composite.clear(engine.world, false); Engine.clear(engine); }
+      engine = Engine.create({ gravity: { x: 0, y: 1.1 } });
+      const W = world.clientWidth, H = world.clientHeight, t = 200;
+      walls = [
+        Bodies.rectangle(W / 2, H + t / 2, W * 3, t, { isStatic: true }),
+        Bodies.rectangle(-t / 2, H / 2, t, H * 4, { isStatic: true }),
+        Bodies.rectangle(W + t / 2, H / 2, t, H * 4, { isStatic: true }),
+        Bodies.rectangle(W / 2, -H - t, W * 3, t, { isStatic: true }), // high ceiling so throws come back
+      ];
+      bodies = els.map((el, i) => {
+        const w = el.offsetWidth, h = el.offsetHeight;
+        const slot = ((i * 7) % els.length + 0.5) / els.length; // spread across the width
+        const x = Math.min(W - w / 2, Math.max(w / 2, slot * W + (Math.random() - 0.5) * 80));
+        const y = reduce ? H - h * (1 + (i % 3)) : -h - i * 70 - Math.random() * 120;
+        const opts = { restitution: 0.25, friction: 0.4, frictionAir: 0.012, density: 0.002 };
+        const b = el.classList.contains('dot')
+          ? Bodies.circle(x, y, w / 2, opts)
+          : Bodies.rectangle(x, y, w, h, { ...opts, chamfer: { radius: h / 2 } });
+        Body.setAngle(b, (Math.random() - 0.5) * 0.9);
+        (b as any).el = el;
+        return b;
+      });
+      Composite.add(engine.world, [...walls, ...bodies]);
+
+      // drag with mouse / touch
+      const mouse = Mouse.create(world);
+      const mc = MouseConstraint.create(engine, { mouse, constraint: { stiffness: 0.2, render: { visible: false } } as any });
+      // let the page keep its wheel and touch scrolling
+      const m = mouse as any;
+      world.removeEventListener('wheel', m.mousewheel); world.removeEventListener('mousewheel', m.mousewheel); world.removeEventListener('DOMMouseScroll', m.mousewheel);
+      // the layer only catches events on the pills, so follow the mouse
+      // on the whole window once a drag has started
+      world.removeEventListener('mousemove', m.mousemove); world.removeEventListener('mouseup', m.mouseup);
+      window.addEventListener('mousemove', m.mousemove); window.addEventListener('mouseup', m.mouseup);
+      cleanup = () => { window.removeEventListener('mousemove', m.mousemove); window.removeEventListener('mouseup', m.mouseup); };
+      Composite.add(engine.world, mc);
+
+      Events.on(engine, 'afterUpdate', () => {
+        for (const b of bodies) {
+          const el = (b as any).el as HTMLElement;
+          el.style.transform = `translate(${b.position.x - el.offsetWidth / 2}px, ${b.position.y - el.offsetHeight / 2}px) rotate(${b.angle}rad)`;
+          el.style.visibility = 'visible';
+        }
+      });
+      runner = Runner.create();
+      Runner.run(runner, engine);
+    };
+
+    build();
+    let rt: number;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(build, 250); });
+  }
+</script>

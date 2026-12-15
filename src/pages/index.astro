@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+---
+<Base>
+  <Hero />
+</Base>
+
+<style is:global>
+  /* the home page is a single screen */
+  @media (min-height: 600px) and (min-width: 761px) { html:has(.hero) { overflow: hidden; } }
+</style>

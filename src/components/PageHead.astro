@@ -1,0 +1,16 @@
+---
+// Big title at the top of Work / Exploration / About.
+interface Props { title: string; intro: string; note?: string; }
+const { title, intro, note } = Astro.props;
+---
+<header class="wrap ph">
+  {note && <p class="label">{note}</p>}
+  <h1>{title}</h1>
+  <p class="ph__intro">{intro}</p>
+</header>
+
+<style>
+  .ph { padding-top: clamp(48px, 8vw, 96px); padding-bottom: clamp(48px, 7vw, 88px); }
+  .ph h1 { font-size: clamp(64px, 12vw, 168px); font-weight: 800; letter-spacing: -0.055em; line-height: 0.9; margin: 12px 0 24px; }
+  .ph__intro { font-size: clamp(18px, 1.8vw, 22px); max-width: 46ch; margin: 0; color: var(--muted); }
+</style>

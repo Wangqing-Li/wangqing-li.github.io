@@ -1,0 +1,101 @@
+---
+// Full-screen case study (Jason Yuan style): fixed text column on the
+// left, large media stack on the right. The cover flies in from the card.
+import { render } from 'astro:content';
+import Media from './Media.astro';
+
+const { project, next } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const credits = [d.role, d.team, d.tools].filter(Boolean);
+---
+<div class="sheet" id={`p-${project.id}`} data-id={project.id} role="dialog" aria-modal="true" aria-label={d.title} hidden>
+  <div class="sheet__bg"></div>
+  <button class="sheet__close" type="button" data-close aria-label="Close">✕</button>
+
+  <aside class="sheet__words">
+    <h2>{d.title}</h2>
+    <p class="when">{d.year}{d.client ? ` · ${d.client}` : ''}</p>
+    <p>{d.summary}</p>
+    <p class="credits">{credits.map((c) => <span>{c}</span>)}</p>
+    {d.tags.length > 0 && <div class="sheet__tags">{d.tags.map((t: string) => <span class="tag">{t}</span>)}</div>}
+    <div class="links">
+      {d.link && <a href={d.link} target="_blank" rel="noopener">{d.linkLabel ?? 'More'} ↗</a>}
+      {next && next.id !== project.id && <a href={`#${next.id}`} data-open={next.id}>Next: {next.data.title} →</a>}
+    </div>
+  </aside>
+
+  <div class="sheet__col">
+    <div class="sheet__cover" data-flip>
+      <Media style={d.coverStyle} src={d.cover} alt={d.title} ratio="16 / 10" caption={d.coverStyle === 'turbid' ? 'Photos coming soon' : undefined} />
+    </div>
+    <div class="prose"><Content /></div>
+  </div>
+</div>
+
+<style>
+  .sheet {
+    position: fixed; inset: 0; z-index: 60;
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+  .sheet[hidden] { display: none; }
+  .sheet__bg { position: fixed; inset: 0; background: var(--bg); opacity: 0; }
+  .sheet__close {
+    position: fixed; top: 18px; right: 22px; z-index: 3;
+    width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 15px;
+    opacity: 0;
+  }
+  .sheet__close:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* left column: fixed text */
+  .sheet__words {
+    position: fixed; z-index: 2;
+    top: 14vh; left: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+    width: min(340px, 26vw);
+    max-height: 80vh; overflow-y: auto;
+    opacity: 0; transform: translateY(12px);
+  }
+  .sheet__words h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+  .sheet__words p { font-size: 15.5px; line-height: 1.45; margin: 0 0 14px; }
+  .sheet__words .when { color: var(--muted); margin-bottom: 20px; }
+  .sheet__words .credits { color: var(--muted); }
+  .sheet__words .credits span { display: block; }
+  .sheet__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 20px; }
+  .sheet__words .links a { display: block; font-size: 15px; color: var(--muted); text-decoration: none; margin-bottom: 6px; }
+  .sheet__words .links a:hover { color: var(--accent); }
+
+  /* right column: big media stack */
+  .sheet__col {
+    position: relative; z-index: 1;
+    margin-left: calc(max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))) + min(340px, 26vw) + 56px);
+    margin-right: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+    padding: 80px 0 120px;
+  }
+  .sheet__cover { transform-origin: 0 0; will-change: transform; }
+
+  .prose { opacity: 0; transform: translateY(24px); padding-top: 24px; }
+  .prose :global(h2) { font-size: clamp(22px, 2.4vw, 30px); margin: 72px 0 12px; }
+  .prose :global(h3) { font-size: 18px; margin: 28px 0 6px; }
+  .prose :global(p), .prose :global(li) { color: var(--ink-2); max-width: 640px; }
+  .prose :global(ul), .prose :global(ol) { max-width: 640px; }
+  .prose :global(p:has(img)) { max-width: none; }
+  .prose :global(img) { width: 100%; border-radius: var(--radius); margin: 28px 0 8px; background: var(--surface); }
+  .prose :global(p > em:only-child) { display: block; font-style: normal; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  .prose :global(blockquote) { margin: 36px 0; padding-left: 18px; border-left: 2px solid var(--accent); font-family: var(--font-display); font-size: 22px; line-height: 1.3; max-width: 640px; }
+  .prose :global(.stats) { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; margin: 36px 0; max-width: none; }
+  .prose :global(.stats div) { border-top: 1px solid var(--line); padding-top: 12px; color: var(--ink-2); font-size: 15px; }
+  .prose :global(.stats strong) { display: block; font-family: var(--font-display); font-size: 36px; letter-spacing: -0.03em; color: var(--accent); }
+  .prose :global(.todo) { background: #fff3b8; color: #3a3000; padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); font-size: 12.5px; }
+
+  /* open state (set by script) */
+  .sheet.is-open .sheet__bg { opacity: 1; transition: opacity 0.45s cubic-bezier(0.32, 0.08, 0.24, 1); }
+  .sheet.is-open .sheet__close { opacity: 1; transition: opacity 0.3s 0.3s; }
+  .sheet.is-open .sheet__words { opacity: 1; transform: none; transition: opacity 0.5s 0.25s cubic-bezier(0.32, 0.08, 0.24, 1), transform 0.5s 0.25s cubic-bezier(0.32, 0.08, 0.24, 1); }
+  .sheet.is-open .prose { opacity: 1; transform: none; transition: opacity 0.6s 0.4s cubic-bezier(0.32, 0.08, 0.24, 1), transform 0.6s 0.4s cubic-bezier(0.32, 0.08, 0.24, 1); }
+
+  @media (max-width: 900px) {
+    .sheet__words { position: relative; top: auto; left: auto; width: auto; max-height: none; overflow: visible; padding: 80px var(--gutter) 0; }
+    .sheet__col { margin: 0; padding: 24px var(--gutter) 96px; }
+  }
+</style>

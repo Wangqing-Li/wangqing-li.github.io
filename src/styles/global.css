@@ -1,0 +1,87 @@
+/* ------------------------------------------------------------
+   Design tokens — change colours and fonts here
+   ------------------------------------------------------------ */
+:root {
+  --bg: #eef3f9;          /* light, slightly blue page background */
+  --surface: #f8fbfe;     /* cards */
+  --ink: #0d1726;         /* main text */
+  --muted: #5a6a80;       /* secondary text */
+  --line: #cfdae7;        /* hairlines and grid */
+  --accent: #2c56e6;      /* links, highlights */
+  --accent-soft: #dfe8fb;
+  --dark: #070b14;        /* dark media blocks (HMI) */
+  --ink-2: #26354a;       /* long-form body text */
+  --pill: #0d1726;        /* top toggle bar */
+  --pill-ink: #c9d4e3;
+
+  --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  --max: 1240px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --radius: 14px;
+}
+
+:root { color-scheme: light; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.tag--accent { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+
+.arrow-link {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+  color: var(--accent);
+}
+.arrow-link:hover { color: var(--ink); }
+
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
+
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 18px; margin-bottom: 40px;
+}
+.section-head h2 { font-size: clamp(28px, 4vw, 44px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

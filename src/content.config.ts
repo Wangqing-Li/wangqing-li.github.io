@@ -1,0 +1,30 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+// Every project is one Markdown file in src/content/projects/.
+// Edit the text there; images live in public/images/<project>/.
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),               // the one-sentence intro shown under the title
+    section: z.enum(['work', 'exploration']),
+    size: z.enum(['feature', 'small']), // feature = big row + case page, small = card
+    order: z.number(),                  // position inside its section
+    year: z.coerce.string(),
+    client: z.string().optional(),
+    role: z.string(),
+    team: z.string().optional(),
+    tools: z.string().optional(),
+    summary: z.string(),                // short paragraph in the left column of the pop-up
+    tags: z.array(z.string()).default([]), // small tags under the one-liner
+    cover: z.string().optional(),       // image path, e.g. /images/lincoln/cover.jpg
+    coverStyle: z.enum(['image', 'cockpit', 'turbid', 'soon']).default('image'),
+    link: z.string().optional(),        // external link (project site, post…)
+    linkLabel: z.string().optional(),
+    hasPage: z.boolean().default(true), // false = card only, no case page yet
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects };

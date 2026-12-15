@@ -1,0 +1,91 @@
+---
+// Renders a project's cover. coverStyle decides the look:
+//  image   – plain image (default)
+//  cockpit – the Ford cluster set into a dark dashboard
+//  turbid  – moving "murky water" placeholder until real photos arrive
+//  soon    – dashed "in progress" block
+interface Props {
+  style?: 'image' | 'cockpit' | 'turbid' | 'soon';
+  src?: string;
+  alt?: string;
+  ratio?: string;
+  caption?: string;
+}
+const { style = 'image', src, alt = '', ratio = '16 / 10', caption } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 8);
+---
+<div class={`media media--${style}`} style={`aspect-ratio:${ratio}`}>
+  {style === 'image' && src && <img src={src} alt={alt} loading="lazy" />}
+
+  {style === 'cockpit' && (
+    <div class="cockpit">
+      <div class="cockpit__glow" />
+      <div class="cockpit__dash">
+        <div class="cockpit__bezel">
+          <img src={src ?? '/images/ford/hmi-14-cluster.jpg'} alt={alt || 'Ford instrument cluster'} />
+        </div>
+      </div>
+      <div class="cockpit__wheel" />
+    </div>
+  )}
+
+  {style === 'turbid' && (
+    <>
+      <svg class="turbid-fill" viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true">
+        <filter id={`w-${uid}`}>
+          <feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="3" seed="3">
+            <animate attributeName="baseFrequency" dur="18s" values="0.008 0.02;0.011 0.026;0.008 0.02" repeatCount="indefinite" />
+          </feTurbulence>
+          <feColorMatrix values="0 0 0 0 0.17  0 0 0 0 0.34  0 0 0 0 0.9  0 0 0 1.4 -0.35" />
+        </filter>
+        <rect width="400" height="250" fill="#dfe8fb" />
+        <rect width="400" height="250" filter={`url(#w-${uid})`} />
+      </svg>
+      {caption && <span class="media__note label">{caption}</span>}
+    </>
+  )}
+
+  {style === 'soon' && <span class="media__soon label">{caption ?? 'In progress'}</span>}
+</div>
+
+<style>
+  .media { position: relative; width: 100%; border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+  .media img { width: 100%; height: 100%; object-fit: cover; }
+  .media--soon { border: 1px dashed var(--line); background: transparent; display: grid; place-items: center; }
+  .media__soon { color: var(--accent); }
+  .turbid-fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .media__note { position: absolute; left: 16px; bottom: 14px; color: var(--ink); background: color-mix(in srgb, var(--surface) 80%, transparent); padding: 4px 8px; border-radius: 6px; }
+
+  /* Ford: cluster in a dashboard */
+  .media--cockpit { background: var(--dark); }
+  .cockpit { position: absolute; inset: 0; }
+  .cockpit__glow {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(60% 45% at 50% 42%, rgba(44, 86, 230, 0.35), transparent 70%),
+      radial-gradient(40% 30% at 70% 48%, rgba(255, 120, 40, 0.18), transparent 70%),
+      linear-gradient(180deg, #0b1324 0%, #05070d 100%);
+  }
+  .cockpit__dash {
+    position: absolute; left: 6%; right: 6%; top: 30%; height: 34%;
+    border-radius: 48% 48% 14px 14px / 70% 70% 14px 14px;
+    background: linear-gradient(180deg, #1a2233 0%, #0a0e17 60%);
+    box-shadow: 0 -1px 0 rgba(255,255,255,0.12) inset, 0 30px 60px rgba(0,0,0,0.6);
+    display: grid; place-items: center;
+  }
+  .cockpit__bezel {
+    width: 82%; padding: 1.2%;
+    border-radius: 12px;
+    background: #000;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 0 40px rgba(44, 86, 230, 0.35);
+    transform: perspective(900px) rotateX(8deg);
+  }
+  .cockpit__bezel img { border-radius: 8px; height: auto; }
+  .cockpit__wheel {
+    position: absolute; left: 50%; bottom: -38%; width: 52%; aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    border: clamp(10px, 2.4vw, 26px) solid #121826;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.06);
+  }
+</style>

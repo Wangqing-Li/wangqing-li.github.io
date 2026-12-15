@@ -1,0 +1,107 @@
+---
+// One section (work or exploration): project previews plus the
+// full-screen case studies for every project that has one.
+import { getCollection } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+import ProjectSheet from './ProjectSheet.astro';
+
+interface Props { section: 'work' | 'exploration'; }
+const { section } = Astro.props;
+const list = (await getCollection('projects', (p) => !p.data.draft && p.data.section === section))
+  .sort((a, b) => a.data.order - b.data.order);
+const features = list.filter((p) => p.data.size === 'feature');
+const smalls = list.filter((p) => p.data.size === 'small');
+const withPage = list.filter((p) => p.data.hasPage);
+---
+{features.map((p, i) => <ProjectCard project={p} big flip={i % 2 === 1} />)}
+{smalls.length > 0 && (
+  <div class="grid">
+    {smalls.map((p) => <ProjectCard project={p} />)}
+  </div>
+)}
+{withPage.map((p, i) => <ProjectSheet project={p} next={withPage[(i + 1) % withPage.length]} />)}
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0 40px; }
+</style>
+
+<script>
+  // Opening: the card's image flies into the big image slot on the right
+  // (FLIP), the text column and the rest fade in. Closing reverses it.
+  const EASE = 'cubic-bezier(0.32, 0.08, 0.24, 1)';
+  const DUR = 650;
+  let current: HTMLElement | null = null;
+  let source: HTMLElement | null = null;
+
+  const cardMedia = (id: string) =>
+    document.querySelector<HTMLElement>(`.pc__media[data-open="${id}"]`);
+
+  const flip = (el: HTMLElement, from: DOMRect, reverse = false) => {
+    const to = el.getBoundingClientRect();
+    const sx = from.width / to.width, sy = from.height / to.height;
+    const dx = from.left - to.left, dy = from.top - to.top;
+    const start = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+    const frames = reverse ? [{ transform: 'none' }, { transform: start }] : [{ transform: start }, { transform: 'none' }];
+    return el.animate(frames, { duration: DUR, easing: EASE, fill: 'both' });
+  };
+
+  const open = (id: string) => {
+    const sheet = document.getElementById(`p-${id}`);
+    if (!sheet) return false;
+    if (current && current !== sheet) { current.hidden = true; current.classList.remove('is-open'); }
+    source = cardMedia(id);
+    const from = source?.getBoundingClientRect();
+    sheet.hidden = false;
+    sheet.scrollTop = 0;
+    document.documentElement.style.overflow = 'hidden';
+    const cover = sheet.querySelector<HTMLElement>('[data-flip]')!;
+    if (from && from.width && !current) {
+      if (source) source.style.visibility = 'hidden';
+      flip(cover, from).finished.then(() => { if (source) source.style.visibility = ''; });
+    }
+    requestAnimationFrame(() => sheet.classList.add('is-open'));
+    current = sheet;
+    (sheet.querySelector('[data-close]') as HTMLElement)?.focus({ preventScroll: true });
+    return true;
+  };
+
+  const close = () => {
+    const sheet = current;
+    if (!sheet) return;
+    current = null;
+    const cover = sheet.querySelector<HTMLElement>('[data-flip]')!;
+    const target = cardMedia(sheet.dataset.id!);
+    const r = target?.getBoundingClientRect();
+    sheet.classList.remove('is-open');
+    const done = () => {
+      sheet.hidden = true;
+      cover.getAnimations().forEach((a) => a.cancel());
+      if (target) target.style.visibility = '';
+      document.documentElement.style.overflow = '';
+    };
+    if (r && r.bottom > 0 && r.top < innerHeight && sheet.scrollTop < 200) {
+      if (target) target.style.visibility = 'hidden';
+      flip(cover, r, true).finished.then(done);
+    } else {
+      setTimeout(done, 350);
+    }
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  };
+
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('[data-close]')) { close(); return; }
+    const a = t.closest<HTMLAnchorElement>('[data-open]');
+    if (a && document.getElementById(`p-${a.dataset.open}`)) {
+      e.preventDefault();
+      history.replaceState(null, '', `#${a.dataset.open}`);
+      open(a.dataset.open!);
+    }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  window.addEventListener('hashchange', () => {
+    const id = location.hash.slice(1);
+    if (id) open(id); else close();
+  });
+  if (location.hash) open(decodeURIComponent(location.hash.slice(1)));
+</script>
