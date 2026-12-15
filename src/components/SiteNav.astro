@@ -1,0 +1,55 @@
+---
+// Persimmon + Work / Exploration / About, shared by the home page and
+// the inner pages so they always look the same. The current page keeps
+// its orange shape; the others show it on hover.
+import Persimmon from './Persimmon.astro';
+
+interface Props { class?: string; }
+const { class: cls = '' } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { label: 'UX Design', href: '/work' },
+  { label: 'Exploration', href: '/exploration' },
+  { label: 'About', href: '/about' },
+];
+---
+<nav class:list={['sitenav', cls]} aria-label="Main">
+  <a class="sitenav__persimmon" href="/" aria-label="Home"><Persimmon /></a>
+  {links.map((l, i) => {
+    const active = path.startsWith(l.href);
+    return (
+      <a class:list={['sitenav__link', { 'is-active': active }]} href={l.href} style={`--tilt:${[-4, 3, -2][i]}deg`} aria-current={active ? 'page' : undefined}>
+        <svg class="sitenav__blob" viewBox="0 0 230 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M58 2 L152 20 L206 18 L228 86 L154 118 L8 102 L2 44 Z" />
+        </svg>
+        <span>{l.label}</span>
+      </a>
+    );
+  })}
+</nav>
+
+<style>
+  .sitenav { display: flex; align-items: center; gap: 4.6vw; font-family: 'Syne', var(--font-body); }
+  .sitenav__persimmon { display: block; width: var(--persimmon, 5vw); min-width: 48px; transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .sitenav__persimmon:hover { transform: rotate(-14deg) scale(1.06); }
+  .sitenav__link {
+    position: relative; display: inline-grid; place-items: center;
+    font-weight: 500; font-size: var(--link-size, clamp(18px, 1.5vw, 30px));
+    color: var(--ink); text-decoration: none;
+    padding: 0.75em 1.1em;
+  }
+  .sitenav__link span { position: relative; z-index: 1; transition: color 0.2s; }
+  .sitenav__blob {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    fill: var(--accent);
+    transform: rotate(var(--tilt)) scale(0.3); opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s;
+  }
+  .sitenav__link:hover .sitenav__blob, .sitenav__link:focus-visible .sitenav__blob, .sitenav__link.is-active .sitenav__blob { transform: rotate(var(--tilt)) scale(1); opacity: 1; }
+  .sitenav__link:hover span, .sitenav__link:focus-visible span, .sitenav__link.is-active span { color: #ffbcd8; }
+
+  @media (max-width: 760px) {
+    .sitenav { gap: 6px; }
+    .sitenav__persimmon { display: none; }
+  }
+</style>

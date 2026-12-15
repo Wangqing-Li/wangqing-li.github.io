@@ -1,9 +1,14 @@
 ---
+import '@fontsource/syne/400.css';
+import '@fontsource/syne/500.css';
+import '@fontsource/syne/700.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 
-interface Props { title?: string; description?: string; }
+interface Props { title?: string; description?: string; minimalNav?: boolean; noNav?: boolean; }
 const {
+  minimalNav = false,
+  noNav = false,
   title = 'Wangqing (Kengkeng) Li — UX & Interaction Designer',
   description = 'UX and interaction designer in Zurich, working between screens and bodies: automotive HMI, embodied interaction and sensor prototyping.',
 } = Astro.props;
@@ -18,10 +23,10 @@ const {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <Nav />
+    {!noNav && <Nav minimal={minimalNav} />}
     <main><slot /></main>
   </body>
 </html>

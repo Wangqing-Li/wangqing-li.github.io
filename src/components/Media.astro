@@ -18,14 +18,26 @@ const uid = Math.random().toString(36).slice(2, 8);
   {style === 'image' && src && <img src={src} alt={alt} loading="lazy" />}
 
   {style === 'cockpit' && (
-    <div class="cockpit">
-      <div class="cockpit__glow" />
-      <div class="cockpit__dash">
-        <div class="cockpit__bezel">
+    <div class="ck">
+      <div class="ck__sky" />
+      <div class="ck__pillar ck__pillar--l" />
+      <div class="ck__pillar ck__pillar--r" />
+      <div class="ck__dash" />
+      <div class="ck__trim" />
+      <div class="ck__ambient" />
+      <div class="ck__stage">
+        <div class="ck__screen ck__screen--cluster">
           <img src={src ?? '/images/ford/hmi-14-cluster.jpg'} alt={alt || 'Ford instrument cluster'} />
+          <span class="ck__glare" />
+        </div>
+        <div class="ck__screen ck__screen--center">
+          <img src="/images/ford/hmi-01-screen.jpg" alt="Ford centre display" />
+          <span class="ck__glare" />
         </div>
       </div>
-      <div class="cockpit__wheel" />
+      <div class="ck__reflect" />
+      <div class="ck__wheel" />
+      <div class="ck__vignette" />
     </div>
   )}
 
@@ -56,36 +68,65 @@ const uid = Math.random().toString(36).slice(2, 8);
   .turbid-fill { position: absolute; inset: 0; width: 100%; height: 100%; }
   .media__note { position: absolute; left: 16px; bottom: 14px; color: var(--ink); background: color-mix(in srgb, var(--surface) 80%, transparent); padding: 4px 8px; border-radius: 6px; }
 
-  /* Ford: cluster in a dashboard */
-  .media--cockpit { background: var(--dark); }
-  .cockpit { position: absolute; inset: 0; }
-  .cockpit__glow {
-    position: absolute; inset: 0;
+  /* Ford: driver's-eye view of a dark cockpit with two screens */
+  .media--cockpit { background: #05070c; container-type: inline-size; }
+  .ck { position: absolute; inset: 0; overflow: hidden; }
+  .ck__sky {
+    position: absolute; inset: 0 0 45% 0;
     background:
-      radial-gradient(60% 45% at 50% 42%, rgba(44, 86, 230, 0.35), transparent 70%),
-      radial-gradient(40% 30% at 70% 48%, rgba(255, 120, 40, 0.18), transparent 70%),
-      linear-gradient(180deg, #0b1324 0%, #05070d 100%);
+      radial-gradient(40% 60% at 78% 10%, rgba(120, 150, 255, 0.22), transparent 70%),
+      radial-gradient(30% 50% at 20% 0%, rgba(80, 110, 220, 0.18), transparent 70%),
+      linear-gradient(180deg, #0b1222 0%, #070a12 100%);
   }
-  .cockpit__dash {
-    position: absolute; left: 6%; right: 6%; top: 30%; height: 34%;
-    border-radius: 48% 48% 14px 14px / 70% 70% 14px 14px;
-    background: linear-gradient(180deg, #1a2233 0%, #0a0e17 60%);
-    box-shadow: 0 -1px 0 rgba(255,255,255,0.12) inset, 0 30px 60px rgba(0,0,0,0.6);
-    display: grid; place-items: center;
+  .ck__dash {
+    position: absolute; left: -10%; right: -10%; top: 56%; bottom: -20%;
+    border-radius: 50% 50% 0 0 / 18% 18% 0 0;
+    background: linear-gradient(180deg, #1b2130 0%, #0d111a 18%, #07090f 60%);
+    box-shadow: 0 -30px 80px rgba(0,0,0,0.6) inset;
   }
-  .cockpit__bezel {
-    width: 82%; padding: 1.2%;
-    border-radius: 12px;
-    background: #000;
-    box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 0 40px rgba(44, 86, 230, 0.35);
-    transform: perspective(900px) rotateX(8deg);
+  .ck__trim {
+    position: absolute; left: -10%; right: -10%; top: 55.4%; height: 1.2%;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: linear-gradient(90deg, #3a4150 0%, #d7dde8 30%, #8e97a8 55%, #e9eef6 78%, #4a5162 100%);
+    opacity: 0.85; filter: blur(0.3px);
   }
-  .cockpit__bezel img { border-radius: 8px; height: auto; }
-  .cockpit__wheel {
-    position: absolute; left: 50%; bottom: -38%; width: 52%; aspect-ratio: 1;
-    transform: translateX(-50%);
+  .ck__ambient {
+    position: absolute; left: 4%; right: 4%; top: 61%; height: 0.7%;
+    background: linear-gradient(90deg, transparent, #4f7dff 20%, #8fb0ff 50%, #4f7dff 80%, transparent);
+    filter: blur(2px); opacity: 0.9;
+    box-shadow: 0 0 28px 6px rgba(79, 125, 255, 0.45);
+  }
+  .ck__pillar { position: absolute; top: -10%; width: 22%; height: 75%; background: linear-gradient(180deg, #030407, #0a0d15); }
+  .ck__pillar--l { left: -8%; transform: skewX(18deg); }
+  .ck__pillar--r { right: -8%; transform: skewX(-18deg); }
+  .ck__stage { position: absolute; inset: 0; perspective: 140cqi; perspective-origin: 30% 40%; }
+  .ck__screen {
+    position: absolute; overflow: hidden;
+    background: #000; border-radius: 1.1cqi;
+    box-shadow: 0 0 0 0.25cqi #1d2330, 0 0 0 0.45cqi #555e70, 0 2cqi 5cqi rgba(0,0,0,0.7), 0 0 6cqi rgba(70, 110, 255, 0.25);
+  }
+  .ck__screen img { width: 100%; height: 100%; object-fit: cover; }
+  .ck__screen--cluster { left: 7%; top: 39%; width: 42%; aspect-ratio: 530 / 112; transform: rotateY(8deg) rotateX(10deg); }
+  .ck__screen--center { left: 53%; top: 35.5%; width: 50%; aspect-ratio: 1100 / 240; transform: rotateY(32deg) rotateX(3deg); transform-origin: 0% 100%; }
+  .ck__glare {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.03) 35%, transparent 36%, transparent 70%, rgba(255,255,255,0.06) 100%);
+  }
+  .ck__reflect {
+    position: absolute; left: 8%; right: 4%; top: 57%; height: 14%;
+    background: radial-gradient(30% 60% at 28% 0%, rgba(255, 140, 60, 0.18), transparent 70%), radial-gradient(35% 60% at 75% 0%, rgba(140, 170, 255, 0.16), transparent 70%);
+    filter: blur(6px);
+  }
+  .ck__wheel {
+    position: absolute; left: 6%; top: 53%; width: 45%; aspect-ratio: 1;
+    background: radial-gradient(circle, transparent 60%, rgba(0,0,0,0.25) 61%, transparent 70%);
     border-radius: 50%;
-    border: clamp(10px, 2.4vw, 26px) solid #121826;
-    box-shadow: 0 0 0 1px rgba(255,255,255,0.06);
+    border: 3.6cqi solid #10141d;
+    border-top-color: #1a1f2b;
+    box-shadow: 0 0 0 0.2cqi rgba(255,255,255,0.06) inset, 0 -1cqi 3cqi rgba(0,0,0,0.6);
+  }
+  .ck__vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(120% 90% at 45% 40%, transparent 55%, rgba(0,0,0,0.65) 100%);
   }
 </style>

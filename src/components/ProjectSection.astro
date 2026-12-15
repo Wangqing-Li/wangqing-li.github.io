@@ -1,6 +1,7 @@
 ---
-// One section (work or exploration): project previews plus the
-// full-screen case studies for every project that has one.
+// Work / Exploration list: every project fills one screen, the page snaps
+// from project to project and the background takes each project's colour
+// (after dominicespinosa.com/ux-design). Case studies open as sheets.
 import { getCollection } from 'astro:content';
 import ProjectCard from './ProjectCard.astro';
 import ProjectSheet from './ProjectSheet.astro';
@@ -8,22 +9,33 @@ import ProjectSheet from './ProjectSheet.astro';
 interface Props { section: 'work' | 'exploration'; }
 const { section } = Astro.props;
 const list = (await getCollection('projects', (p) => !p.data.draft && p.data.section === section))
-  .sort((a, b) => a.data.order - b.data.order);
-const features = list.filter((p) => p.data.size === 'feature');
-const smalls = list.filter((p) => p.data.size === 'small');
+  .sort((a, b) => (a.data.size === b.data.size ? a.data.order - b.data.order : a.data.size === 'feature' ? -1 : 1));
 const withPage = list.filter((p) => p.data.hasPage);
 ---
-{features.map((p, i) => <ProjectCard project={p} big flip={i % 2 === 1} />)}
-{smalls.length > 0 && (
-  <div class="grid">
-    {smalls.map((p) => <ProjectCard project={p} />)}
-  </div>
-)}
+{list.map((p, i) => <ProjectCard project={p} index={i} />)}
 {withPage.map((p, i) => <ProjectSheet project={p} next={withPage[(i + 1) % withPage.length]} />)}
 
-<style>
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0 40px; }
+<style is:global>
+  /* snap a whole screen at a time on these pages */
+  html:has(.pp) { scroll-snap-type: y mandatory; }
+  .snap { scroll-snap-align: start; scroll-snap-stop: always; }
+  body { background: var(--page-bg, var(--bg)); transition: background-color 0.6s ease; }
 </style>
+
+<script>
+  // Page colour follows the section that fills most of the screen.
+  const sections = [...document.querySelectorAll<HTMLElement>('.snap[data-tint]')];
+  const setTint = (c: string) => {
+    document.documentElement.style.setProperty('--page-bg', c);
+    document.body.style.backgroundColor = c;
+  };
+  if (sections.length) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) setTint((e.target as HTMLElement).dataset.tint!);
+    }, { threshold: 0.55 });
+    sections.forEach((s) => io.observe(s));
+  }
+</script>
 
 <script>
   // Opening: the card's image flies into the big image slot on the right
@@ -31,10 +43,9 @@ const withPage = list.filter((p) => p.data.hasPage);
   const EASE = 'cubic-bezier(0.32, 0.08, 0.24, 1)';
   const DUR = 650;
   let current: HTMLElement | null = null;
-  let source: HTMLElement | null = null;
 
   const cardMedia = (id: string) =>
-    document.querySelector<HTMLElement>(`.pc__media[data-open="${id}"]`);
+    document.querySelector<HTMLElement>(`.pp__frame[data-open="${id}"]`);
 
   const flip = (el: HTMLElement, from: DOMRect, reverse = false) => {
     const to = el.getBoundingClientRect();
@@ -49,7 +60,7 @@ const withPage = list.filter((p) => p.data.hasPage);
     const sheet = document.getElementById(`p-${id}`);
     if (!sheet) return false;
     if (current && current !== sheet) { current.hidden = true; current.classList.remove('is-open'); }
-    source = cardMedia(id);
+    const source = cardMedia(id);
     const from = source?.getBoundingClientRect();
     sheet.hidden = false;
     sheet.scrollTop = 0;

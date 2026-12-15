@@ -2,17 +2,18 @@
    Design tokens — change colours and fonts here
    ------------------------------------------------------------ */
 :root {
-  --bg: #eef3f9;          /* light, slightly blue page background */
-  --surface: #f8fbfe;     /* cards */
-  --ink: #0d1726;         /* main text */
-  --muted: #5a6a80;       /* secondary text */
-  --line: #cfdae7;        /* hairlines and grid */
-  --accent: #2c56e6;      /* links, highlights */
-  --accent-soft: #dfe8fb;
+  --bg: #ffbcd8;          /* pink page background */
+  --surface: #ffd3e6;     /* cards, slightly lighter pink */
+  --ink: #07081f;         /* main text, near-black navy */
+  --muted: #6b4f63;       /* secondary text */
+  --line: rgba(7, 8, 31, 0.16); /* hairlines */
+  --accent: #fc6330;      /* persimmon orange */
+  --accent-soft: #ffd0bd;
+  --sun: #ecdcab;         /* butter yellow */
   --dark: #070b14;        /* dark media blocks (HMI) */
-  --ink-2: #26354a;       /* long-form body text */
-  --pill: #0d1726;        /* top toggle bar */
-  --pill-ink: #c9d4e3;
+  --ink-2: #2a2438;       /* long-form body text */
+  --pill: #07081f;        /* top toggle bar */
+  --pill-ink: #ffd3e6;
 
   --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;

@@ -11,6 +11,7 @@ team: Accenture × Lincoln China digital team
 tools: Figma · user research · funnel analysis · 3D configurator
 summary: Lincoln’s WeChat store met people’s needs but kept few of them — only 3.6% of visitors ordered, and most never found the configurator. I redesigned the purchase journey end to end and made a real-time 3D configurator its centrepiece.
 tags: ['E-commerce', '3D configurator', 'User research']
+tint: '#ffd0bd'
 cover: /images/lincoln/brand-phones.jpg
 coverStyle: image
 ---

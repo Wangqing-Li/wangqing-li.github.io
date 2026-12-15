@@ -1,71 +1,43 @@
 ---
-import Eyes from './Eyes.astro';
-// Top bar: name on the left, a floating pill toggle with equal-width
-// page tabs in the middle, social links on the right.
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const tabs = [
-  { label: 'Hi', href: '/' },
-  { label: 'Work', href: '/work' },
-  { label: 'Exploration', href: '/exploration' },
-  { label: 'About', href: '/about' },
-];
-const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+// Top bar. Inner pages: persimmon + page links on the left, icons on
+// the right. Home (minimal): icons only — the links sit lower on the page.
+import SiteNav from './SiteNav.astro';
+const { minimal = false } = Astro.props;
 ---
-<header class="nav">
-  <a class="nav__name" href="/" aria-label="Wangqing Li — home"><Eyes size={34} /></a>
-
-  <nav class="pill" aria-label="Main">
-    {tabs.map((t) => (
-      <a href={t.href} class:list={['pill__tab', { 'is-active': isActive(t.href) }]} aria-current={isActive(t.href) ? 'page' : undefined}>{t.label}</a>
-    ))}
-  </nav>
+<header class:list={['nav', { 'nav--minimal': minimal }]}>
+  {!minimal && <SiteNav class="nav__site" />}
 
   <div class="nav__social">
+    <a href="mailto:ukdreamkmm@gmail.com" aria-label="Email ukdreamkmm@gmail.com" title="ukdreamkmm@gmail.com">
+      <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    </a>
     <a href="https://www.instagram.com/li_kengkeng/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
+      <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
     </a>
     <a href="https://www.linkedin.com/in/wangqing-li/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10.5v6M8 7.6v.1M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.6v3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-    </a>
-    <a href="mailto:ukdreamkmm@gmail.com" aria-label="Email ukdreamkmm@gmail.com" title="ukdreamkmm@gmail.com">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10.5v6M8 7.6v.1M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.6v3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
     </a>
   </div>
 </header>
 
 <style>
-  /* name + socials scroll away; the pill stays floating at the top */
   .nav {
-    position: relative; z-index: 30;
-    display: flex; justify-content: space-between; align-items: center;
-    max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter);
-    height: 72px;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+    height: 104px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 11vw 0 3.4vw;
+    pointer-events: none;
   }
-  .nav__name { display: inline-flex; text-decoration: none; }
-  .nav__social { display: flex; gap: 6px; justify-content: flex-end; }
-  .nav__social a { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: var(--ink); transition: background 0.2s, color 0.2s; }
-  .nav__social a:hover { background: var(--accent-soft); }
+  .nav > * { pointer-events: auto; }
+  .nav :global(.nav__site) { --persimmon: 3.4vw; --link-size: clamp(16px, 1.2vw, 24px); gap: 3vw; }
+  .nav--minimal { position: absolute; height: 16vh; justify-content: flex-end; }
+
+  .nav__social { display: flex; gap: 3.3vw; margin-left: auto; }
+  .nav__social a { width: clamp(24px, 1.76vw, 37px); height: clamp(24px, 1.76vw, 37px); display: grid; place-items: center; color: var(--ink); transition: color 0.2s; }
   .nav__social a:hover { color: var(--accent); }
 
-  .pill {
-    position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 40;
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; /* equal-width tabs */
-    padding: 5px; border-radius: 999px;
-    background: var(--pill);
-    box-shadow: 0 6px 24px rgba(13, 23, 38, 0.18);
-  }
-  .pill__tab {
-    font-family: var(--font-display); font-weight: 500; font-size: 16px;
-    padding: 8px 16px; border-radius: 999px; text-decoration: none; text-align: center;
-    color: var(--pill-ink);
-    transition: background 0.2s, color 0.2s;
-  }
-  .pill__tab:hover { color: var(--bg); }
-  .pill__tab.is-active { background: var(--accent); color: #fff; }
-
   @media (max-width: 760px) {
-    .nav__name, .nav__social { display: none; }
-    .pill__tab { padding: 8px 11px; font-size: 15px; }
+    .nav { padding: 0 16px; height: 72px; }
+    .nav__social { gap: 14px; }
   }
 </style>
-

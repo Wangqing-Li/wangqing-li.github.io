@@ -11,6 +11,7 @@ team: Accenture HMI team with Ford China
 tools: Figma · design system · physical HMI test bench
 summary: Ford’s first-generation head unit was slow and drew constant complaints, while EV makers shipped new experiences with every update. I led the instrument-cluster design for Redwood 2.0 end to end — from UX strategy to the design system — and tested it on real hardware.
 tags: ['Automotive HMI', 'Instrument cluster', 'Design system']
+tint: '#ecdcab'
 cover: /images/ford/hmi-14-cluster.jpg
 coverStyle: cockpit
 ---

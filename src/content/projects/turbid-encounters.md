@@ -11,6 +11,7 @@ team: With Carlo Hatke · mentors Karmen Franinović, Luke Franzke, Roman Kirsch
 tools: ESP32 · sensors · vibration motors · photogrammetry (TBC)
 summary: A headpiece that turns the movement and proximity of nearby bodies into vibrations across the face. With sight suspended, air becomes a dense, relational medium. Shortlisted for the Ars Electronica Campus Award 2026.
 tags: ['Wearable', 'Haptics', 'Ars Electronica 2026']
+tint: '#ffd0bd'
 coverStyle: turbid
 link: https://carlohatke.com/turbid-encounters.html
 linkLabel: Project page on carlohatke.com
