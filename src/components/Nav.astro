@@ -1,13 +1,13 @@
 ---
 // Top bar (Figma "Slide 16:9 - 4", 1920 frame, 1vw = 19.2px):
-// persimmon = home, "Information" = about, icons on the right.
+// persimmon = home, "About" = about, icons on the right.
 import Persimmon from './Persimmon.astro';
 const path = Astro.url.pathname.replace(/\/index\.html$/, '/');
 const onAbout = path.startsWith('/about');
 ---
 <header class="nav">
   <a class="nav__home" href="/" aria-label="Home"><Persimmon /></a>
-  <a class:list={['nav__link', { 'is-active': onAbout }]} href="/about" aria-current={onAbout ? 'page' : undefined}>Information</a>
+  <a class:list={['nav__link', { 'is-active': onAbout }]} href="/about" aria-current={onAbout ? 'page' : undefined}>About</a>
 
   <div class="nav__social">
     <a href="https://www.instagram.com/li_kengkeng/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
