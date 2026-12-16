@@ -22,7 +22,7 @@ links:
   - { label: 'ZHdK Instagram post', url: 'https://www.instagram.com/p/DdI7949ljwP/' }
 gallery:
   - - { src: /images/turbid/cover-crop.jpg, alt: 'The headpiece on a mannequin: a shell-like wing with barnacles and the sensor boards over the eyes' }
-  - - { src: /images/turbid/wearing-ars.jpg, alt: 'Wearing the headpiece at Ars Electronica, its lights glowing blue' }
+  - - { src: /video/turbid-wearing.mp4, poster: /images/turbid/wearing-poster.jpg, alt: 'Wearing the headpiece in front of the seabed projection, its lights blinking' }
     - { src: /images/turbid/meeting.jpg, alt: 'Two visitors wearing headpieces lean towards each other' }
     - { src: /images/turbid/exhibition.jpg, alt: 'Wearing the mask and reaching for a second headpiece at the exhibition' }
 ---

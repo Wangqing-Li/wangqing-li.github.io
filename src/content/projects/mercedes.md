@@ -1,5 +1,5 @@
 ---
-title: Mercedes-Benz Website & Online Store
+title: Mercedes-Benz Website
 subtitle: The official Mercedes-Benz China website and its online purchase platform, designed as one journey.
 section: work
 size: small
@@ -12,7 +12,7 @@ statement: "The digital front door of Mercedes-Benz in China: the official websi
 credits: ['UI/UX design: Kengkeng Li', 'Agency: Publicis']
 tags: ['Website', 'E-commerce', 'Purchase journey', 'Responsive']
 tint: '#f7c6dc'
-locked: true   # card shows but does not open for now; delete this line to re-open
+hasPage: false   # card links straight to the official site for now; set true to open the case sheet
 cover: /images/mercedes/cover-still.jpg
 link: https://www.mercedes-benz.com.cn/
 linkLabel: mercedes-benz.com.cn

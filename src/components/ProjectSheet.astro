@@ -15,6 +15,7 @@ const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 // each line of the text is its own paragraph, with a small gap after it
 const statement = esc(d.statement ?? d.summary)
   .replace(/==([^=]+)==/g, '<mark>$1</mark>')   // ==words== are the key line: bold and orange
+  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')   // **words** are bold
   .replace(/\*([^*]+)\*/g, '<em>$1</em>')
   .split(/\n+/).map((line) => `<span class="sheet__para">${line}</span>`).join('');
 const credits = d.credits.length ? d.credits : [d.role, d.team, d.tools].filter(Boolean);
@@ -108,6 +109,7 @@ const creditLine = (c: string) => esc(c).replace(/\[([^\]]+)\]\((https?:[^)\s]+)
   .sheet__statement { font-size: 15px; line-height: 1.55; margin: 0 0 28px; }
   .sheet__statement :global(.sheet__para) { display: block; margin-bottom: 0.31em; }  /* 20% of the line height */
   .sheet__statement :global(.sheet__para:last-child) { margin-bottom: 0; }
+  .sheet__statement :global(strong) { font-weight: 600; }
   .sheet__statement :global(mark) { background: none; color: var(--accent); font-weight: 600; }  /* key line: bold, persimmon orange */
   .sheet__credits { color: var(--muted); font-size: 15px; line-height: 1.55; margin: 0; }
   .sheet__credits span { display: block; }
