@@ -41,7 +41,7 @@ const credits = d.credits.length ? d.credits : [d.role, d.team, d.tools].filter(
 
     <div class="sheet__col">
       <div class="sheet__cover" data-flip>
-        <Media style={d.coverStyle} src={d.cover} video={d.video} alt={d.title} ratio="16 / 9" caption={d.coverStyle === 'turbid' ? 'Photos coming soon' : undefined} />
+        <Media style={d.coverStyle} src={d.cover} video={d.video} alt={d.title} ratio="4 / 3" caption={d.coverStyle === 'turbid' ? 'Photos coming soon' : undefined} />
       </div>
       <div class="prose"><Content /></div>
     </div>

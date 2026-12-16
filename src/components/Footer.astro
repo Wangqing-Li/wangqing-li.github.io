@@ -1,0 +1,22 @@
+---
+// Site footer (after dominicsutter.ch): a wavy rule in persimmon orange, copyright, and a line about the server.
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <svg class="foot__wave" width="100%" height="12" aria-hidden="true">
+    <defs>
+      <pattern id="foot-wave" width="24" height="12" patternUnits="userSpaceOnUse">
+        <path d="M0 6 Q6 0.5 12 6 T24 6" fill="none" stroke="currentColor" stroke-width="2" />
+      </pattern>
+    </defs>
+    <rect width="100%" height="12" fill="url(#foot-wave)" />
+  </svg>
+  <p>© {year} Wangqing (Kengkeng) Li</p>
+  <p>The server of this website is powered exclusively by Swiss hydroelectric power.</p>
+</footer>
+
+<style>
+  .foot { position: relative; z-index: 6; padding: max(40px, 4vw) 2.083vw max(48px, 4vw); font-size: 15px; line-height: 1.6; background: var(--bg); }
+  .foot__wave { display: block; color: var(--orange); margin-bottom: max(32px, 2.6vw); }
+  .foot p { margin: 0; }
+</style>
