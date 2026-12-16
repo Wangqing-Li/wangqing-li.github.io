@@ -18,6 +18,8 @@ const statement = esc(d.statement ?? d.summary)
   .replace(/\*([^*]+)\*/g, '<em>$1</em>')
   .split(/\n+/).map((line) => `<span class="sheet__para">${line}</span>`).join('');
 const credits = d.credits.length ? d.credits : [d.role, d.team, d.tools].filter(Boolean);
+// [words](url) in a credit line becomes a link
+const creditLine = (c: string) => esc(c).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 ---
 <div class="sheet" id={`p-${project.id}`} data-id={project.id} role="dialog" aria-modal="true" tabindex="-1" aria-label={d.title} hidden>
   <div class="sheet__bg"></div>
@@ -29,7 +31,7 @@ const credits = d.credits.length ? d.credits : [d.role, d.team, d.tools].filter(
       <p class="sheet__statement" set:html={statement} />
 
       {d.tags.length > 0 && <div class="sheet__tags">{d.tags.map((t: string) => <span class="tag">{t}</span>)}</div>}
-      <p class="sheet__credits">{credits.map((c: string) => <span>{c}</span>)}</p>
+      <p class="sheet__credits">{credits.map((c: string) => <span set:html={creditLine(c)} />)}</p>
       {(d.link || d.wechat || d.links.length > 0) && (
         <div class="sheet__links">
           {d.link && <a href={d.link} target="_blank" rel="noopener">{d.linkLabel ?? 'More'} ↗</a>}
@@ -109,7 +111,9 @@ const credits = d.credits.length ? d.credits : [d.role, d.team, d.tools].filter(
   .sheet__statement :global(mark) { background: none; color: var(--accent); font-weight: 600; }  /* key line: bold, persimmon orange */
   .sheet__credits { color: var(--muted); font-size: 15px; line-height: 1.55; margin: 0; }
   .sheet__credits span { display: block; }
-  .sheet__credits span:empty { height: 12px; }  /* an empty credit line is a small gap, e.g. before the mentors */
+  .sheet__credits span:empty { height: 12px; }
+  .sheet__credits :global(a) { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .sheet__credits :global(a:hover) { color: var(--ink); }  /* an empty credit line is a small gap, e.g. before the mentors */
   .sheet__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 28px; }
   .sheet__tags :global(.tag) { font-size: 10.5px; padding: 4px 9px; }
   .sheet__links { display: grid; justify-items: start; gap: 0; margin: 12px 0 0; }  /* sits right under the credits, same line spacing */
@@ -127,6 +131,8 @@ const credits = d.credits.length ? d.credits : [d.role, d.team, d.tools].filter(
   .gallery__row[data-flip] { transform-origin: 0 0; will-change: transform; }
   .gallery img, .gallery video { display: block; width: 100%; height: auto; border-radius: var(--radius); background: #000; }
   .gallery + .prose { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
+  /* a body that is only a photo credit sits right under the last picture, no divider */
+  .gallery + .prose:has(> p:only-child > em:only-child) { margin-top: 10px; padding-top: 0; border-top: 0; }
 
   .prose { opacity: 0; transform: translateY(24px); padding-top: 4px; }
   .prose :global(h2) { font: inherit; font-size: 15px; line-height: 1.55; font-weight: 600; color: var(--ink); margin: 48px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
