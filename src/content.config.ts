@@ -32,6 +32,7 @@ const projects = defineCollection({
     gallery: z.array(z.array(z.object({ src: z.string(), poster: z.string().optional(), alt: z.string().default('') }))).default([]),
     wechat: z.string().optional(),      // WeChat mini-program link (#小程序://…): copied on click, opens in WeChat
     hasPage: z.boolean().default(true), // false = card only, no case page yet
+    locked: z.boolean().default(false), // true = card shows but cannot be opened (no case page, no outside link)
     draft: z.boolean().default(false),
   }),
 });

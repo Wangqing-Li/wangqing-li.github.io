@@ -9,7 +9,7 @@ interface Props { section: 'work' | 'exploration'; label: string; note?: string;
 const { section, label, note } = Astro.props;
 const list = (await getCollection('projects', (p) => !p.data.draft && p.data.section === section))
   .sort((a, b) => (a.data.size === b.data.size ? a.data.order - b.data.order : a.data.size === 'feature' ? -1 : 1));
-const withPage = list.filter((p) => p.data.hasPage);
+const withPage = list.filter((p) => p.data.hasPage && !p.data.locked);
 // "2024 – 2025" → "2025": the card shows the year it shipped
 const lastYear = (y: string) => (String(y).match(/\d{4}/g) ?? [String(y)]).pop();
 ---
@@ -21,9 +21,9 @@ const lastYear = (y: string) => (String(y).match(/\d{4}/g) ?? [String(y)]).pop()
   <ul class="wg__grid">
     {list.map((p) => {
       const d = p.data;
-      const opens = d.hasPage;
-      const href = opens ? `#${p.id}` : d.link;
-      const ext = !opens && !!d.link;
+      const opens = d.hasPage && !d.locked;
+      const href = opens ? `#${p.id}` : d.locked ? undefined : d.link;
+      const ext = !opens && !d.locked && !!d.link;
       const Tag = href ? 'a' : 'div';
       return (
         <li>

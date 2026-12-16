@@ -12,7 +12,8 @@ statement: "The digital front door of Mercedes-Benz in China: the official websi
 credits: ['UI/UX design: Kengkeng Li', 'Agency: Publicis']
 tags: ['Website', 'E-commerce', 'Purchase journey', 'Responsive']
 tint: '#f7c6dc'
-cover: /images/mercedes/screens.jpg
+locked: true   # card shows but does not open for now; delete this line to re-open
+cover: /images/mercedes/cover-still.jpg
 link: https://www.mercedes-benz.com.cn/
 linkLabel: mercedes-benz.com.cn
 gallery:

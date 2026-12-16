@@ -17,6 +17,7 @@ wechat: '#小程序://林肯之道/14bckkCqJzhKyfs'
 tint: '#ffd0bd'
 cover: /images/lincoln/cover-poster.jpg
 video: /video/lincoln-way-cover.mp4
+locked: true   # card shows but does not open for now; delete this line to re-open
 coverStyle: video
 gallery:
   - - { src: /images/lincoln/old-version.jpg, alt: 'The old version' }
