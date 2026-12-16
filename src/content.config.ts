@@ -26,6 +26,8 @@ const projects = defineCollection({
     coverStyle: z.enum(['image', 'video', 'cockpit', 'turbid', 'soon']).default('image'),
     link: z.string().optional(),        // external link (project site, post…)
     linkLabel: z.string().optional(),
+    links: z.array(z.object({ label: z.string(), url: z.string() })).default([]), // several outside links
+    wechat: z.string().optional(),      // WeChat mini-program link (#小程序://…): copied on click, opens in WeChat
     hasPage: z.boolean().default(true), // false = card only, no case page yet
     draft: z.boolean().default(false),
   }),

@@ -1,15 +1,46 @@
 ---
-title: Mercedes-Benz Purchase Journey
-subtitle: Redesign of the official online car-buying experience.
+title: Mercedes-Benz Website & Online Store
+subtitle: The official Mercedes-Benz China website and its online purchase platform, designed as one journey.
 section: work
 size: small
 order: 3
-year: 2021
+year: 2018 - 2021
 client: Mercedes-Benz × Publicis
 role: UI/UX Designer
-summary: Interaction and visual design for Mercedes-Benz China’s website and online purchase flow - homepage, configurator and mobile - following the global brand guidelines.
-tags: ['Website', 'Purchase journey', 'UI']
+summary: Interaction and visual design for Mercedes-Benz China’s official website and online purchase platform - homepage, configurator and mobile - following the global brand guidelines.
+statement: "The digital front door of Mercedes-Benz in China: the official website, where people *meet the brand*, joined up with an online store where they can *configure, reserve and buy a car*. I designed the interaction and visuals across both, on desktop and mobile, *within the global brand guidelines* - so the step from inspiration to purchase feels like *one seamless journey*."
+credits: ['UI/UX design: Kengkeng Li', 'Agency: Publicis']
+tags: ['Website', 'E-commerce', 'Purchase journey', 'Responsive']
 tint: '#f7c6dc'
 cover: /images/mercedes/screens.jpg
-hasPage: false
+link: https://www.mercedes-benz.com.cn/
+linkLabel: mercedes-benz.com.cn
 ---
+
+![Homepage - visual language](/images/mercedes/homepage.jpg)
+*Homepage - a new visual language for the brand’s China site*
+
+## Context
+
+Mercedes-Benz China’s website was where people discovered the brand, but buying a car still meant leaving it for a separate, older purchase flow. The brief was to bring the two together: one experience from first impression to reservation, built on the global Mercedes-Benz design guidelines and adapted to Chinese users. <span class="todo">TBC: what the old site/flow was like, team size, timeline</span>
+
+## What I did
+
+### A homepage that sells the brand
+Large, cinematic imagery and a calm grid let the cars lead. Model entry points, offers and services sit one step away, so visitors can move from browsing to a specific model in a click. <span class="todo">TBC: one concrete design decision</span>
+
+![Configurator flow](/images/mercedes/config.jpg)
+*Online purchase - configuration flow*
+
+### A purchase flow you can finish online
+The configurator walks people through model, exterior, interior and options, with the price always visible, and ends in an online reservation - no dealer visit needed to get started. <span class="todo">TBC: steps, any testing or results</span>
+
+![Mobile purchase journey](/images/mercedes/mobile.jpg)
+*Mobile - the same journey, rebuilt for the phone*
+
+### Mobile first
+Most visitors arrive on their phones, so every page was designed for mobile as well as desktop, keeping the same hierarchy and the same path to purchase.
+
+## Outcome
+
+<span class="todo">TBC: launch date, what changed afterwards (traffic, reservations, feedback)</span> The site is live at [mercedes-benz.com.cn](https://www.mercedes-benz.com.cn/).

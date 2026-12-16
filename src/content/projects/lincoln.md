@@ -1,5 +1,5 @@
 ---
-title: Lincoln Mini Program v2.0
+title: Lincoln Way App
 subtitle: Turning a buried car configurator into the heart of Lincoln’s online store.
 section: work
 size: feature
@@ -9,16 +9,20 @@ client: Lincoln × Accenture
 role: Senior UX Designer · research, interaction & UI
 team: Accenture × Lincoln China digital team
 tools: Figma · user research · funnel analysis · 3D configurator
-summary: Lincoln’s WeChat store met people’s needs but kept few of them - only 3.6% of visitors ordered, and most never found the configurator. I redesigned the purchase journey end to end and made a real-time 3D configurator its centrepiece.
-tags: ['E-commerce', '3D configurator', 'User research']
+summary: Lincoln’s store app met people’s needs but kept few of them - only 3.6% of visitors ordered, and most never found the configurator. I redesigned the purchase journey end to end and made a real-time 3D configurator its centrepiece.
+tags: ['E-commerce', 'Mobile app', '3D configurator', 'User research']
+statement: "Lincoln Way is Lincoln’s *all-in-one digital store app* - from exploring the range to *buying a car online* and *booking a test drive*. For v2.0 we rebuilt the whole journey around a real-time 3D configurator, to *turn curious visitors into buyers* and *bring Lincoln to a younger generation*."
+credits: ['UX/UI design: Kengkeng Li', 'Team: Accenture × Lincoln China digital team']
+wechat: '#小程序://林肯之道/14bckkCqJzhKyfs'
 tint: '#ffd0bd'
-cover: /images/lincoln/brand-phones.jpg
-coverStyle: image
+cover: /images/lincoln/cover-poster.jpg
+video: /video/lincoln-way-cover.mp4
+coverStyle: video
 ---
 
 ## Context
 
-The Lincoln mini program is the brand’s one-stop digital store inside WeChat: browsing cars, booking test drives and buying online. The v2.0 revision had two goals:
+Lincoln Way is the brand’s one-stop digital store app: browsing cars, booking test drives and buying online. The v2.0 revision had two goals:
 
 1. Attract potential customers and raise the online purchase conversion rate.
 2. Support the brand’s repositioning towards younger buyers.
