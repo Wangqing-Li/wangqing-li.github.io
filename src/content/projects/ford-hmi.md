@@ -1,5 +1,5 @@
 ---
-title: Ford Redwood 2.0 HMI
+title: Ford Mondeo · 12.3-inch Cluster
 subtitle: An instrument cluster that became the reference for other Ford vehicle lines.
 section: work
 size: feature
@@ -11,55 +11,45 @@ team: Accenture HMI team with Ford China
 tools: Figma · design system · physical HMI test bench
 summary: Ford’s first-generation head unit was slow and drew constant complaints, while EV makers shipped new experiences with every update. I led the instrument-cluster design for Redwood 2.0 end to end - from UX strategy to the design system - and tested it on real hardware.
 tags: ['Automotive HMI', '12.3-inch instrument cluster', 'Design system', 'Physical HMI test bench']
-statement: "Redwood 2.0 is Ford’s next-generation in-car system, *designed as one language with Ford North America*. The 542 programme - the new Mondeo - was its *lead project across the whole platform*. I designed its 12.3-inch cluster from UX strategy to design system, and it became *the benchmark for the vehicle lines that followed*."
-credits: ['UI/UE design: Kengkeng Li', 'Client lead: Roxane Ma']
+statement: "Redwood 2.0 is Ford’s next-generation in-car system, built as one HMI language with *Ford North America*. The *542 programme (the new Mondeo)* was its lead project and became the benchmark for Ford and Lincoln vehicle lines. Our team carried it from early 2024. I designed the 12.3-inch instrument cluster, from UX strategy to design system.\nTwo themes: dark and light."
+credits: ['Kengkeng Li _ UI/UE design', 'Zijian Li _ Team lead', 'Roxane Ma _ Client lead']
 tint: '#ecdcab'
 cover: /images/ford/cover-poster.jpg
 video: /video/ford-hmi-cover.mp4
 coverStyle: video
+links:
+  - label: 'New Mondeo interior'
+    url: 'https://www.ford.com.cn/car/allnewmondeo/mondeo'
+  - label: 'Mondeo Sport Edition interior'
+    url: 'https://www.ford.com.cn/car/allnewmondeo/sportedition'
+gallery:
+  - - { src: /video/ford-cluster-film.mp4, poster: /images/ford/01-film-still.jpg, alt: 'The cluster from power-on through navigation, ADAS and Classic mode to the trip summary' }
+  - - { src: /images/ford/02-interior.jpg, alt: 'Mondeo Sport Edition interior with the 12.3-inch cluster and the centre screen. Photo: Ford China' }
+  - - { src: /images/ford/03-architecture.jpg, alt: 'Cluster information architecture: always-on bar, basic information, function area, warnings, and the areas the wheel hides' }
+  - - { src: /images/ford/04-mode-focus.jpg, alt: 'Driving Focus mode' }
+  - - { src: /images/ford/04-mode-one.jpg, alt: 'One Gauge mode' }
+    - { src: /images/ford/04-mode-classic.jpg, alt: 'Classic mode' }
+  - - { src: /images/ford/05-adas.jpg, alt: 'ADAS views: cruise, lane keeping, lane centring, lane change' }
+  - - { src: /images/ford/06-cards.jpg, alt: 'Cards: tyres, hybrid, brake coach, compass' }
+    - { src: /images/ford/06-warnings.jpg, alt: 'Warnings and the trip summary' }
 ---
 
-![Redwood 2.0 head unit in context](/images/ford/hmi-01-ivi.jpg)
-*Redwood 2.0 platform overview*
-
-## Context
-
-Redwood 1.0, Ford’s previous in-car system, suffered from sluggish performance and constant user complaints. Meanwhile, EV makers kept raising expectations, delivering new experiences with every over-the-air update. Ford brought every open request together into one upgrade of the whole in-car ecosystem - Redwood 2.0 - and our team carried it from framework to design acceptance, starting in early 2024.
-
-The design language was set together with **Ford North America**, so the Chinese programmes and the global ones speak one HMI language. The **542 programme (Mondeo)** was the first to ship it - the lead project for the whole platform.
-
-## My role
-
-I owned the **instrument cluster** end to end: UX strategy, UI design and the design-system architecture that the cluster shares with the rest of the HMI stack. <span class="todo">TBC: team size, who you worked with day to day</span>
-
-## The challenge
-
-A cluster is read in fractions of a second, at speed, in every light condition. It had to stay calm and glanceable for a North American design language while still feeling like a new generation of Ford. <span class="todo">TBC: 1–2 concrete constraints, e.g. safety rules, screen size, warnings priority</span>
-
-![Head unit screen](/images/ford/hmi-01-screen.jpg)
-*Centre display - navigation, media and vehicle controls*
-
-## Process
-
-### Aligning the design language
-I aligned the cluster with North American design standards so one system could serve several vehicle lines.
-
-### Testing on real hardware
-Instead of judging screens on a monitor, we ran iterative user tests on a **physical HMI test bench** - checking interaction timing and the visual and haptic feedback directly on hardware, then feeding the results back into the design system.
-
-![Concept cluster and 3D navigation](/images/ford/hmi-14-scene.jpg)
-*Concept exploration - cluster, centre stack and 3D navigation <span class="todo">TBC: concept or production?</span>*
-
-## Outcome
-
-I delivered the cluster design for Ford’s **542 MCA programme**; it was later adopted as the **reference benchmark for other vehicle lines**.
-
-<div class="stats">
+<div class="stats stats--lead">
   <div><strong>542 MCA</strong>delivered programme</div>
-  <div><strong>1 → many</strong>adopted as benchmark across vehicle lines</div>
+  <div><strong>1 → many</strong>benchmark for other vehicle lines</div>
   <div><strong>On hardware</strong>validated on a physical test bench</div>
 </div>
 
-## What I learned
+## Basic information
 
-<span class="todo">TBC: 2–3 sentences in your own words - e.g. what designing for a moving body taught you, and how it led you to embodied interaction at ZHdK.</span>
+Drivers can choose between three modes: **Driving Focus**, **One Gauge** and **Classic**. All content falls into three card types: driver information, warnings and pop-ups. ADAS (Advanced Driver Assistance Systems) gets its own live view: lanes, the car ahead and the set speed, readable in a single glance.
+
+## The challenge
+
+A cluster is read in fractions of a second, at speed and in every light. It had to stay calm and glanceable and follow the North American design language, while still feeling like a new generation of Ford.
+
+**Working across teams.** With the navigation team, we defined how cruising and navigation states appear on the cluster: complete, but never competing with turn-by-turn guidance or the core gauges.
+
+**Testing on real hardware.** We ran iterative user tests on a physical HMI test bench. We checked interaction timing and visual and haptic feedback on the hardware, then fed the results back into the development team. The bench was the first place we could prove the design was both beautiful and ergonomic, with every element legible and within safety rules.
+
+It also led to one major revision of the gauges: the Classic gauge lacked depth and the aesthetic of speed. Overnight, we worked out two to three buildable alternatives. Thanks to a well-built component system, even a change this big only meant updating the component library.

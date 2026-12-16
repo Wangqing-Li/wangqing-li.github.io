@@ -2,9 +2,3 @@ node_modules/
 dist/
 .astro/
 .DS_Store
-
-# raw project material (videos, renders, Blender files) stays on this computer only
-HMI/
-Lincoln Way/
-*.mov
-Turbid Encounters/

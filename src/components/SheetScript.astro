@@ -36,7 +36,7 @@
     }
     requestAnimationFrame(() => sheet.classList.add('is-open'));
     current = sheet;
-    (sheet.querySelector('[data-close]') as HTMLElement)?.focus({ preventScroll: true });
+    sheet.focus({ preventScroll: true });
     return true;
   };
 
@@ -66,6 +66,8 @@
   document.addEventListener('click', (e) => {
     const t = e.target as HTMLElement;
     if (t.closest('[data-close]')) { close(); return; }
+    // a click on empty space in an open sheet (not on a picture, text or link) closes it
+    if (current && current.contains(t) && t.matches('.sheet, .sheet__bg, .sheet__grid, .sheet__col, .sheet__words, .gallery, .gallery__row, .prose, .stats')) { close(); return; }
     const a = t.closest<HTMLAnchorElement>('[data-open]');
     if (a && document.getElementById(`p-${a.dataset.open}`)) {
       e.preventDefault();

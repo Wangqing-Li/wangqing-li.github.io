@@ -27,6 +27,9 @@ const projects = defineCollection({
     link: z.string().optional(),        // external link (project site, post…)
     linkLabel: z.string().optional(),
     links: z.array(z.object({ label: z.string(), url: z.string() })).default([]), // several outside links
+    // pictures shown first in the case sheet, row by row; two in a row sit side by side.
+    // When set, the cover is not repeated in the sheet.
+    gallery: z.array(z.array(z.object({ src: z.string(), poster: z.string().optional(), alt: z.string().default('') }))).default([]),
     wechat: z.string().optional(),      // WeChat mini-program link (#小程序://…): copied on click, opens in WeChat
     hasPage: z.boolean().default(true), // false = card only, no case page yet
     draft: z.boolean().default(false),

@@ -18,16 +18,13 @@ coverStyle: image
 links:
   - { label: 'Instagram post', url: 'https://www.instagram.com/p/DfSBFcrCFMu/' }
   - { label: 'ZHdK Instagram post', url: 'https://www.instagram.com/p/DdI7949ljwP/' }
+gallery:
+  - - { src: /images/turbid/cover.jpg, alt: 'Close-up of the headpiece: shell-like surface, barnacles and the sensor board' }
+  - - { src: /images/turbid/worn.jpg, alt: 'A visitor wearing the headpiece in front of a projection of the seabed' }
+    - { src: /images/turbid/exhibition.jpg, alt: 'Wearing the mask and reaching for a second headpiece at the exhibition' }
 ---
 
-![Close-up of the headpiece: shell-like surface, barnacles and the sensor board](/images/turbid/cover.jpg)
-
-<div class="gallery gallery--2">
-  <img src="/images/turbid/worn.jpg" alt="A visitor wearing the headpiece in front of a projection of the seabed" />
-  <img src="/images/turbid/exhibition.jpg" alt="Wearing the mask and reaching for a second headpiece at the exhibition" />
-</div>
-
-*Exhibited at Ars Electronica 2026, Linz <span class="todo">TBC: photo credit</span>*
+Exhibited at Ars Electronica 2026, Linz. <span class="todo">TBC: photo credit</span>
 
 ## Context
 

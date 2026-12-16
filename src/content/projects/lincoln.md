@@ -18,6 +18,12 @@ tint: '#ffd0bd'
 cover: /images/lincoln/cover-poster.jpg
 video: /video/lincoln-way-cover.mp4
 coverStyle: video
+gallery:
+  - - { src: /images/lincoln/old-version.jpg, alt: 'The old version' }
+  - - { src: /images/lincoln/key-visual.jpg, alt: '3D configurator key visuals' }
+  - - { src: /images/lincoln/brand-phones.jpg, alt: 'Brand texture and dynamic storyboards' }
+  - - { src: /images/lincoln/emotional.jpg, alt: 'Seasonal skins' }
+  - - { src: /images/lincoln/pad.jpg, alt: 'Pad and wall-screen pages' }
 ---
 
 ## Context
@@ -28,9 +34,6 @@ Lincoln Way is the brand’s one-stop digital store app: browsing cars, booking 
 2. Support the brand’s repositioning towards younger buyers.
 
 ## The problem
-
-![The old version](/images/lincoln/old-version.jpg)
-*The old version - too much on one screen, key entry points buried*
 
 The old version met users’ needs on paper but had low retention. Research and funnel data showed why:
 
@@ -56,24 +59,12 @@ Clear zones and fixed main buttons work as road signs, pulling users towards the
 ### C–D · A 3D configurator you can step into
 A real-time 3D configurator with city scenes, interior views and fluid interactions replaced the static multi-step selector - closing the biggest drop-off point in the funnel.
 
-![3D configurator key visuals](/images/lincoln/key-visual.jpg)
-*Key visuals of the 3D configurator*
-
-![Brand texture and dynamic storyboards](/images/lincoln/brand-phones.jpg)
-*Brand texture for a younger audience - dynamic scene storyboards*
-
 ### F · Knowing where your car is
 A progress bar on the order page shows each step of the purchase, so buyers stay in control after paying the deposit.
-
-![Seasonal skins](/images/lincoln/emotional.jpg)
-*Emotional details - holiday skins within the same visual system*
 
 ## Beyond the phone
 
 While the new version was being built, the same experience moved into dealerships: a small pad controls large wall screens with animations, a simulated cockpit and an exploded 3D view of the sound system.
-
-![Pad and wall-screen pages](/images/lincoln/pad.jpg)
-*In-store pad pages*
 
 ## Outcome
 

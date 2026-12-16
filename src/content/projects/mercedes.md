@@ -15,10 +15,11 @@ tint: '#f7c6dc'
 cover: /images/mercedes/screens.jpg
 link: https://www.mercedes-benz.com.cn/
 linkLabel: mercedes-benz.com.cn
+gallery:
+  - - { src: /images/mercedes/homepage.jpg, alt: 'Homepage - visual language' }
+  - - { src: /images/mercedes/config.jpg, alt: 'Configurator flow' }
+  - - { src: /images/mercedes/mobile.jpg, alt: 'Mobile purchase journey' }
 ---
-
-![Homepage - visual language](/images/mercedes/homepage.jpg)
-*Homepage - a new visual language for the brand’s China site*
 
 ## Context
 
@@ -29,14 +30,8 @@ Mercedes-Benz China’s website was where people discovered the brand, but buyin
 ### A homepage that sells the brand
 Large, cinematic imagery and a calm grid let the cars lead. Model entry points, offers and services sit one step away, so visitors can move from browsing to a specific model in a click. <span class="todo">TBC: one concrete design decision</span>
 
-![Configurator flow](/images/mercedes/config.jpg)
-*Online purchase - configuration flow*
-
 ### A purchase flow you can finish online
 The configurator walks people through model, exterior, interior and options, with the price always visible, and ends in an online reservation - no dealer visit needed to get started. <span class="todo">TBC: steps, any testing or results</span>
-
-![Mobile purchase journey](/images/mercedes/mobile.jpg)
-*Mobile - the same journey, rebuilt for the phone*
 
 ### Mobile first
 Most visitors arrive on their phones, so every page was designed for mobile as well as desktop, keeping the same hierarchy and the same path to purchase.
