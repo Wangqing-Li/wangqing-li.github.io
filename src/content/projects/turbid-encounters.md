@@ -10,44 +10,19 @@ role: Interaction design · sensor prototyping · fieldwork
 team: With Carlo Hatke · mentors Karmen Franinović, Luke Franzke, Roman Kirschner, Rasa Smite, Duy Bui
 tools: ESP32 · sensors · vibration motors · photogrammetry (TBC)
 summary: A headpiece that turns the movement and proximity of nearby bodies into vibrations across the face. With sight suspended, air becomes a dense, relational medium. Shortlisted for the Ars Electronica Campus Award 2026.
-tags: ['Wearable', 'Haptics', 'Ars Electronica 2026']
-statement: "A headpiece that turns the movement and proximity of nearby bodies into vibrations across the face. With sight suspended, air becomes a dense, relational medium.\n==Shortlisted for the Ars Electronica Campus Award 2026.=="
+tags: ['Wearable', 'Haptics', 'Sensor prototyping', 'Fieldwork', 'Ars Electronica 2026']
+statement: "A headpiece that turns the movement and proximity of nearby bodies into vibrations across the face. With sight suspended, air becomes a dense, relational medium.\nThe project began in the ZHdK module *Ecological Interaction: Interfacing the Ocean*, with field research in Valsaline Bay, Pula. Exhibited at Ars Electronica 2026, Linz. Shortlisted for the ==Ars Electronica Campus Award 2026==."
+credits: ['Kengkeng Li _ Interaction designer', 'Carlo Hatke _ Interaction designer', '', '(Mentors)', 'Karmen Franinović', 'Luke Franzke', 'Roman Kirschner', 'Rasa Smite', 'Duy Bui']
 tint: '#ffd0bd'
-cover: /images/turbid/cover-mannequin.jpg
+cover: /images/turbid/cover-crop.jpg
 coverStyle: image
 links:
+  - { label: 'Project page by Carlo Hatke', url: 'https://carlohatke.com/turbid-encounters.html' }
   - { label: 'Instagram post', url: 'https://www.instagram.com/p/DfSBFcrCFMu/' }
   - { label: 'ZHdK Instagram post', url: 'https://www.instagram.com/p/DdI7949ljwP/' }
 gallery:
-  - - { src: /images/turbid/cover.jpg, alt: 'Close-up of the headpiece: shell-like surface, barnacles and the sensor board' }
-  - - { src: /images/turbid/worn.jpg, alt: 'A visitor wearing the headpiece in front of a projection of the seabed' }
+  - - { src: /images/turbid/cover-crop.jpg, alt: 'The headpiece on a mannequin: a shell-like wing with barnacles and the sensor boards over the eyes' }
+  - - { src: /images/turbid/wearing-ars.jpg, alt: 'Wearing the headpiece at Ars Electronica, its lights glowing blue' }
+    - { src: /images/turbid/meeting.jpg, alt: 'Two visitors wearing headpieces lean towards each other' }
     - { src: /images/turbid/exhibition.jpg, alt: 'Wearing the mask and reaching for a second headpiece at the exhibition' }
 ---
-
-Exhibited at Ars Electronica 2026, Linz. <span class="todo">TBC: photo credit</span>
-
-## Context
-
-The project began in the ZHdK module *Ecological Interaction: Interfacing the Ocean*, with field research in Valsaline Bay, Pula, where we explored immersion across human and marine life worlds.
-
-## Getting lost underwater
-
-Piloting an underwater drone, we produced extensive photogrammetric data. Following a seemingly simple plan, we often felt disoriented and lost under the water. That feeling became the starting point.
-
-## Experiments
-
-- **Sonic markers** - what if photogrammetry markers were sonic rather than visual? Bone-conducting buoys transmit underwater audio directly into the head.
-- **Drift and inertia** - body movement introduces drift into live photogrammetry visuals.
-- **Dispersed vision** - footsteps and vibrations scatter the Gaussian splats, blurring the object being observed.
-
-## The headpiece
-
-A wearable that translates the movement and proximity of surrounding bodies and objects into vibrations across the face. With visual orientation suspended, co-presence is felt as turbid patterns of motion.
-
-<span class="todo">TBC: your role in detail, system diagram, testing reactions, photos & video</span>
-
-## Recognition
-
-Shortlisted for the **Ars Electronica Campus Award 2026** and exhibited in Linz.
-
-*Photos: Violetta Wakolbinger (photos 3, 7, 8 on the original post). Fieldwork and experiments with @asteria7349 and @gagaa23s56.*

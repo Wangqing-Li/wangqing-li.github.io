@@ -12,10 +12,11 @@ const { Content } = await render(project);
 
 // *words* in the statement are set in italics, ==words== get a highlight; the rest is plain text
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// each line of the text is its own paragraph, with a small gap after it
 const statement = esc(d.statement ?? d.summary)
-  .replace(/\n/g, '<br />')                      // a line break in the text starts a new line
-  .replace(/==([^=]+)==/g, '<mark>$1</mark>')   // ==words== are highlighted
-  .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  .replace(/==([^=]+)==/g, '<mark>$1</mark>')   // ==words== are the key line: bold and orange
+  .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+  .split(/\n+/).map((line) => `<span class="sheet__para">${line}</span>`).join('');
 const credits = d.credits.length ? d.credits : [d.role, d.team, d.tools].filter(Boolean);
 ---
 <div class="sheet" id={`p-${project.id}`} data-id={project.id} role="dialog" aria-modal="true" tabindex="-1" aria-label={d.title} hidden>
@@ -54,7 +55,7 @@ const credits = d.credits.length ? d.credits : [d.role, d.team, d.tools].filter(
           <Media style={d.coverStyle} src={d.cover} video={d.video} alt={d.title} ratio="4 / 3" caption={d.coverStyle === 'turbid' ? 'Photos coming soon' : undefined} />
         </div>
       )}
-      <div class="prose"><Content /></div>
+      {project.body?.trim() && <div class="prose"><Content /></div>}
     </div>
   </div>
 </div>
@@ -97,15 +98,18 @@ const credits = d.credits.length ? d.credits : [d.role, d.team, d.tools].filter(
     grid-column: 1 / span 2;
     position: sticky; top: 0; align-self: start;
     max-height: 100vh; overflow-y: auto; scrollbar-width: none;
-    padding: var(--grid-margin) 2vw 40px 0;
+    padding: var(--grid-margin) 2vw var(--grid-margin) 0;
     opacity: 0; transform: translateY(12px);
   }
   .sheet__title { font-family: 'Syne', var(--font-display); font-weight: 500; font-size: 24px; line-height: 1.15; letter-spacing: -0.01em; margin: 0; }
   .sheet__when { color: var(--muted); font-size: 15px; line-height: 1.45; margin: 6px 0 28px; }
   .sheet__statement { font-size: 15px; line-height: 1.55; margin: 0 0 28px; }
-  .sheet__statement :global(mark) { background: #fff3b8; color: inherit; padding: 0.05em 0.15em; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .sheet__statement :global(.sheet__para) { display: block; margin-bottom: 0.31em; }  /* 20% of the line height */
+  .sheet__statement :global(.sheet__para:last-child) { margin-bottom: 0; }
+  .sheet__statement :global(mark) { background: none; color: var(--accent); font-weight: 600; }  /* key line: bold, persimmon orange */
   .sheet__credits { color: var(--muted); font-size: 15px; line-height: 1.55; margin: 0; }
   .sheet__credits span { display: block; }
+  .sheet__credits span:empty { height: 12px; }  /* an empty credit line is a small gap, e.g. before the mentors */
   .sheet__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 28px; }
   .sheet__tags :global(.tag) { font-size: 10.5px; padding: 4px 9px; }
   .sheet__links { display: grid; justify-items: start; gap: 0; margin: 12px 0 0; }  /* sits right under the credits, same line spacing */
@@ -113,12 +117,13 @@ const credits = d.credits.length ? d.credits : [d.role, d.team, d.tools].filter(
   .sheet__links a:hover, .sheet__links button:hover { color: var(--ink); }
 
   /* columns 2–3: pictures first, the story after them */
-  .sheet__col { grid-column: 3 / span 4; padding: var(--grid-margin) 0 120px; min-width: 0; }
+  .sheet__col { grid-column: 3 / span 4; padding: var(--grid-margin) 0; min-width: 0; }  /* the same 40px margin at the top and the bottom */
   .sheet__cover { transform-origin: 0 0; will-change: transform; }
   /* the picture gallery: tight gaps, one or two pictures a row */
   .gallery { display: grid; gap: 12px; }
   .gallery__row { display: grid; gap: 12px; }
   .gallery__row--2 { grid-template-columns: 1fr 1fr; }
+  .gallery__row--3 { grid-template-columns: 1fr 1fr 1fr; }
   .gallery__row[data-flip] { transform-origin: 0 0; will-change: transform; }
   .gallery img, .gallery video { display: block; width: 100%; height: auto; border-radius: var(--radius); background: #000; }
   .gallery + .prose { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
