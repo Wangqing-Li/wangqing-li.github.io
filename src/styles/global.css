@@ -2,6 +2,8 @@
    Design tokens - change colours and fonts here
    ------------------------------------------------------------ */
 :root {
+  --grid-margin: 2.083vw;  /* 40px on the 1920 frame */
+  --grid-gap: 2.083vw;     /* 40px gutter */
   --bg: #ffffff;          /* white page background */
   --surface: #f3f1ee;     /* card placeholders */
   --ink: #000000;         /* main text, near-black navy */

@@ -43,12 +43,12 @@ const lastYear = (y: string) => (String(y).match(/\d{4}/g) ?? [String(y)]).pop()
 {withPage.map((p) => <ProjectSheet project={p} />)}
 
 <style>
-  .wg { position: relative; z-index: 1; padding: 2.5vw 2.083vw 3.5vw; font-family: 'Syne', var(--font-body); }
-  /* section head on the grid: label in column 1, note in column 2 */
-  .wg__head { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.042vw; align-items: baseline; margin: 0 0 max(16px, 1.25vw); }
-  .wg__label { font-family: 'Syne', var(--font-body); font-weight: 400; font-size: max(15px, 1.04vw); line-height: 1.3; letter-spacing: 0; margin: 0; color: var(--muted); }
-  .wg__note { grid-column: 2; margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 1.5; max-width: 26em; }
-  .wg__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.042vw; }
+  .wg { position: relative; z-index: 1; padding: max(64px, 6.25vw) var(--grid-margin) max(32px, 3.1vw); font-family: 'Syne', var(--font-body); }   /* 120px between project blocks */
+  /* section head: label on the left edge, note set off from the card columns */
+  .wg__head { display: flex; align-items: baseline; margin: 0 0 max(28px, 2.6vw); }
+  .wg__label { flex: 0 0 auto; width: 25.1vw; font-family: 'Syne', var(--font-body); font-weight: 400; font-size: 15px; line-height: 1.3; letter-spacing: 0; margin: 0; color: var(--muted); }
+  .wg__note { margin: 0; font-family: var(--font-body); font-size: 15px; line-height: 1.5; white-space: pre-line; }   /* line breaks come from the text */
+  .wg__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }   /* each card spans 2 of the 6 columns */
   /* 16:9 cover with the words on it (after cody.co.nz): tag top-left, title bottom-left */
   .wg__card {
     position: relative; display: block; aspect-ratio: 4 / 3;   /* Dribbble shot proportions */
@@ -76,8 +76,9 @@ const lastYear = (y: string) => (String(y).match(/\d{4}/g) ?? [String(y)]).pop()
 
   @media (max-width: 900px) {
     .wg { padding: 32px 20px; }
-    .wg__head { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
-    .wg__note { grid-column: 1; }
+    .wg__head { flex-direction: column; gap: 6px; padding-left: 0; }
+    .wg__label { width: auto; }
+    .wg__note { white-space: normal; }
     .wg__grid { grid-template-columns: 1fr; gap: 28px; }
   }
 </style>
