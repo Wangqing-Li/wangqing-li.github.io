@@ -4,18 +4,18 @@ subtitle: An instrument cluster that became the reference for other Ford vehicle
 section: work
 size: feature
 order: 1
-year: 2024 – 2025
+year: '06.2024–06.2025'
 client: Ford × Accenture
 role: UX/UI Designer · Instrument cluster lead
 team: Accenture HMI team with Ford China
 tools: Figma · design system · physical HMI test bench
 summary: Ford’s first-generation head unit was slow and drew constant complaints, while EV makers shipped new experiences with every update. I led the instrument-cluster design for Redwood 2.0 end to end - from UX strategy to the design system - and tested it on real hardware.
 tags: ['Automotive HMI', '12.3-inch instrument cluster', 'Design system', 'Physical HMI test bench']
-statement: "Redwood 2.0 is Ford’s next-generation in-car system, built as one HMI language with *Ford North America*. The *542 programme (the new Mondeo)* was its lead project and became the benchmark for Ford and Lincoln vehicle lines. Our team carried it from early 2024. I designed the 12.3-inch instrument cluster, from UX strategy to design system.\nTwo themes: dark and light."
+statement: "Redwood 2.0 is Ford’s next-generation in-car system, built as one HMI language with **Ford North America**. The new Mondeo was its lead programme and became the benchmark for Ford and Lincoln vehicle lines. I designed its 12.3-inch instrument cluster, from UX strategy to design system - dark & light theme."
 info:
   - { label: 'Role', value: 'UI/UE design' }
-  - { label: 'Team lead', value: 'Zijian Li' }
   - { label: 'Client lead', value: 'Roxane Ma' }
+  - { label: 'Outcome', value: 'New Ford Mondeo, launched 12.2025' }
 tint: '#ecdcab'
 cover: /images/ford/cover-poster.jpg
 video: /video/ford-hmi-cover.mp4
@@ -28,31 +28,31 @@ links:
 gallery:
   - - { src: /video/ford-cluster-film.mp4, poster: /images/ford/01-film-still.jpg, alt: 'The cluster from power-on through navigation, ADAS and Classic mode to the trip summary' }
   - - { src: /images/ford/02-interior.jpg, alt: 'Mondeo Sport Edition interior with the 12.3-inch cluster and the centre screen. Photo: Ford China' }
-  - - { src: /images/ford/03-architecture.jpg, alt: 'Cluster information architecture: always-on bar, basic information, function area, warnings, and the areas the wheel hides' }
-  - - { src: /images/ford/04-mode-focus.jpg, alt: 'Driving Focus mode' }
-  - - { src: /images/ford/04-mode-one.jpg, alt: 'One Gauge mode' }
-    - { src: /images/ford/04-mode-classic.jpg, alt: 'Classic mode' }
-  - - { src: /images/ford/05-adas.jpg, alt: 'ADAS views: cruise, lane keeping, lane centring, lane change' }
-  - - { src: /images/ford/06-cards.jpg, alt: 'Cards: tyres, hybrid, brake coach, compass' }
-    - { src: /images/ford/06-warnings.jpg, alt: 'Warnings and the trip summary' }
+  - - { src: /images/ford/03-mode-switch.jpg, alt: 'Mode switch: Classic mode, Auto mode with navigation and driver assistance, and the ADAS road views' }
+  - - { src: /images/ford/04-wireframe.jpg, alt: 'Wireframe: basic info, function, widget and warning layers' }
+    - { src: /images/ford/05-widgets.jpg, alt: 'Widgets, pop-ups and warnings' }
+  - - { src: /video/ford-classic-gauge.mp4, poster: /images/ford/07-classic-gauge-still.jpg, alt: 'The Classic gauge before and after the test bench' }
+  - - { src: /images/ford/06-light-dark.jpg, alt: 'Light mode and dark mode' }
 ---
 
-<div class="stats stats--lead">
-  <div><strong>542 MCA</strong>delivered programme</div>
-  <div><strong>1 → many</strong>benchmark for other vehicle lines</div>
-  <div><strong>On hardware</strong>validated on a physical test bench</div>
-</div>
+## 01 · Where the old cluster fell short
 
-## Basic information
+A cluster is read in fractions of a second, at speed and in every light. Without a modular structure, the old cluster mixed information together and broke interactions apart. It could not give the brand a stronger presence or support faster, scenario-based decisions. We set three goals for the new one: smarter, lighter and more focused on driving.
 
-Drivers can choose between three modes: **Driving Focus**, **One Gauge** and **Classic**. All content falls into three card types: driver information, warnings and pop-ups. ADAS (Advanced Driver Assistance Systems) gets its own live view: lanes, the car ahead and the set speed, readable in a single glance.
+## 02 · One place for everything
 
-## The challenge
+We organised the cluster in four layers. The emotion layer carries the background and theme. The function layer is the stage for whatever is active: navigation, driver assistance or off-road. Cards sit in the widget layer, and the basic-info layer holds the gauges, driver info and warnings. Each piece of information has one home, so the driver learns once where to look.
 
-A cluster is read in fractions of a second, at speed and in every light. It had to stay calm and glanceable and follow the North American design language, while still feeling like a new generation of Ford.
+## 03 · A cluster that follows the drive
 
-**Working across teams.** With the navigation team, we defined how cruising and navigation states appear on the cluster: complete, but never competing with turn-by-turn guidance or the core gauges.
+Drivers pick **Auto mode** or **Classic mode** once, in settings.
 
-**Testing on real hardware.** We ran iterative user tests on a physical HMI test bench. We checked interaction timing and visual and haptic feedback on the hardware, then fed the results back into the development team. The bench was the first place we could prove the design was both beautiful and ergonomic, with every element legible and within safety rules.
+In Auto, the cluster rearranges itself as the driving scenario changes: the gauge sits in the middle on an open road, then moves aside when navigation starts or cruise control takes over. Only one view fits in the middle: off-road > driver assistance > navigation.
 
-It also led to one major revision of the gauges: the Classic gauge lacked depth and the aesthetic of speed. Overnight, we worked out two to three buildable alternatives. Thanks to a well-built component system, even a change this big only meant updating the component library.
+Classic keeps two round, mechanical-style dials, giving car lovers a familiar feel and a sense of speed.
+
+## 04 · Challenge - on the test bench
+
+We ran iterative user tests on a physical HMI test bench, checking interaction timing and visual and haptic feedback, and fed the results back to the developers. The bench also showed that the Classic gauge lacked depth and the feel of speed. Overnight, we worked out **two to three buildable alternatives**. Because the component system was well built, even a change this big only meant updating the library.
+
+Light mode needed even stricter ergonomic checks: the gauges and text had to keep high contrast against the bright background.

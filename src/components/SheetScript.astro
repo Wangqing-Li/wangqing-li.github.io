@@ -32,6 +32,8 @@
     const from = source?.getBoundingClientRect();
     sheet.hidden = false;
     scroller(sheet).scrollTop = 0;
+    // every film starts from its first frame each time the case study opens
+    sheet.querySelectorAll('video').forEach((v) => { v.currentTime = 0; v.play().catch(() => {}); });
     document.documentElement.style.overflow = 'hidden';
     const cover = sheet.querySelector<HTMLElement>('[data-flip]');
     if (!phone.matches && cover && from && from.width && !current) {
@@ -57,6 +59,7 @@
     panel.style.transform = '';
     const done = () => {
       sheet.hidden = true;
+      sheet.querySelectorAll('video').forEach((v) => v.pause());
       cover?.getAnimations().forEach((a) => a.cancel());
       if (target) target.style.visibility = '';
       document.documentElement.style.overflow = '';

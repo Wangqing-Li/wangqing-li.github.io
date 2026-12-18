@@ -29,8 +29,8 @@ const creditLine = (c: string) => esc(c).replace(/\[([^\]]+)\]\((https?:[^)\s]+)
 const body = project.body?.trim() ?? '';
 const creditOnly = /^\*[^*\n]+\*$/.test(body);
 const story = !!body && !creditOnly;
-const lead = story ? d.gallery.slice(0, 2) : d.gallery;
-const rest = story ? d.gallery.slice(2) : [];
+const lead = d.gallery.slice(0, 2);
+const rest = d.gallery.slice(2);
 ---
 <div class="sheet" id={`p-${project.id}`} data-id={project.id} role="dialog" aria-modal="true" tabindex="-1" aria-label={d.title} hidden>
   <div class="sheet__bg"></div>
@@ -46,8 +46,11 @@ const rest = story ? d.gallery.slice(2) : [];
         <!-- desktop: columns 2–5 -->
         <div class="sheet__txt">
           <header class="sheet__words">
-            <h2 class="sheet__title">{d.title}</h2>
-            <p class="sheet__when">{d.year}{d.client ? ` · ${d.client}` : ''}</p>
+            <div class="sheet__head">
+              <h2 class="sheet__title">{d.title}</h2>
+              <p class="sheet__when">{d.year}{d.client ? ` · ${d.client}` : ''}</p>
+            </div>
+            <div class="sheet__body">
             <p class="sheet__statement" set:html={statement} />
 
             {d.tags.length > 0 && <div class="sheet__tags">{d.tags.map((t: string) => <span class="tag">{t}</span>)}</div>}
@@ -72,6 +75,7 @@ const rest = story ? d.gallery.slice(2) : [];
                 {d.wechat && <button type="button" data-copy={d.wechat} data-done="Link copied - paste it in WeChat ✓">Open in WeChat ↗</button>}
               </div>
             )}
+            </div>
           </header>
           {story && <div class="prose sheet__story"><Content /></div>}
         </div>
@@ -187,7 +191,7 @@ const rest = story ? d.gallery.slice(2) : [];
   .prose :global(h2) { font-family: 'Syne', var(--font-display); font-weight: 400; font-size: 15px; line-height: 1.4; color: var(--muted); margin: 40px 0 12px; padding: 0; border: 0; }
   .prose :global(h2:first-child) { margin-top: 0; }
   .prose :global(h3) { font-family: 'Syne', var(--font-display); font-weight: 500; font-size: 18px; margin: 28px 0 6px; }
-  .prose :global(p), .prose :global(li) { color: var(--ink); margin: 0 0 8px; max-width: 640px; font-size: 15px; line-height: 1.55; }
+  .prose :global(p), .prose :global(li) { color: var(--ink); margin: 0 0 4px; max-width: 640px; font-size: 15px; line-height: 1.55; }
   .prose :global(ul), .prose :global(ol) { max-width: 640px; }
   .prose :global(p:has(img)), .prose :global(p:has(video)) { max-width: none; }
   .prose :global(video) { display: block; width: 100%; border-radius: var(--radius); margin: var(--grid-gap) 0 8px; background: #000; }
@@ -226,14 +230,16 @@ const rest = story ? d.gallery.slice(2) : [];
     .sheet__grab { display: grid; place-items: center; flex: 0 0 22px; cursor: grab; touch-action: none; }
     .sheet__grab span { width: 36px; height: 5px; border-radius: 3px; background: rgba(0, 0, 0, 0.18); }
 
-    /* key text → first two picture rows → story → the other pictures */
+    /* title → first two picture rows → key text → the other pictures → story */
     .sheet__grid { display: flex; flex-direction: column; gap: var(--grid-gap); padding: 16px var(--grid-margin) 48px; }
-    .sheet__txt, .sheet__pics { display: contents; }
-    .sheet__words { order: 1; margin-bottom: 16px; }
+    .sheet__txt, .sheet__pics, .sheet__words { display: contents; }
+    .sheet__head { order: 1; margin-bottom: 8px; }
+    .sheet__when { margin-bottom: 0; }
     .sheet__lead { order: 2; }
-    .prose.sheet__story { order: 3; margin: 32px 0 0; padding-top: 40px; }   /* 40px under the hairline, as on desktop */
+    .sheet__body { order: 3; margin: 16px 0; }
     .sheet__rest { order: 4; }
-    .sheet__photo { order: 5; margin-top: 2px; }
+    .prose.sheet__story { order: 5; margin: 32px 0 0; padding-top: 40px; }   /* 40px under the hairline, as on desktop */
+    .sheet__photo { order: 6; margin-top: 2px; }
     .sheet__title { font-size: 20px; }
     .sheet__story :global(p), .sheet__story :global(li), .sheet__story :global(h2) { font-size: 16px; }
     .sheet__words, .prose { transform: none; }
