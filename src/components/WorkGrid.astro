@@ -1,19 +1,24 @@
 ---
 // Home project rows (Figma layout grid: 3 columns, 40px margin, 20px gutter;
-// cards 600×287, radius 8). Cards with a case study open it as a sheet.
+// cards 600 wide, square corners). Cards with a case study open it as a sheet.
 import { getCollection } from 'astro:content';
 import Media from './Media.astro';
 import ProjectSheet from './ProjectSheet.astro';
 
-interface Props { section: 'work' | 'exploration'; label: string; note?: string; }
-const { section, label, note } = Astro.props;
-const list = (await getCollection('projects', (p) => !p.data.draft && p.data.section === section))
-  .sort((a, b) => (a.data.size === b.data.size ? a.data.order - b.data.order : a.data.size === 'feature' ? -1 : 1));
+interface Props { label: string; note?: string; }
+const { label, note } = Astro.props;
+// "Selected works": company and school projects take turns (Ford, Turbid, Lincoln, Tamaducki ...),
+// each side in its own order (feature cards first, then by `order`).
+const bySize = (a, b) => (a.data.size === b.data.size ? a.data.order - b.data.order : a.data.size === 'feature' ? -1 : 1);
+const all = await getCollection('projects', (p) => !p.data.draft);
+const work = all.filter((p) => p.data.section === 'work').sort(bySize);
+const school = all.filter((p) => p.data.section === 'exploration').sort(bySize);
+const list = Array.from({ length: Math.max(work.length, school.length) }, (_, i) => [work[i], school[i]]).flat().filter(Boolean);
 const withPage = list.filter((p) => p.data.hasPage && !p.data.locked);
 // "2024 – 2025" → "2025": the card shows the year it shipped
 const lastYear = (y: string) => (String(y).match(/\d{4}/g) ?? [String(y)]).pop();
 ---
-<section class="wg" id={section}>
+<section class="wg" id="works">
   <header class="wg__head">
     <h2 class="wg__label">{label}</h2>
     {note && <p class="wg__note">{note}</p>}
@@ -43,16 +48,16 @@ const lastYear = (y: string) => (String(y).match(/\d{4}/g) ?? [String(y)]).pop()
 {withPage.map((p) => <ProjectSheet project={p} />)}
 
 <style>
-  .wg { position: relative; z-index: 1; padding: max(64px, 6.25vw) var(--grid-margin) max(32px, 3.1vw); font-family: 'Syne', var(--font-body); }   /* 120px between project blocks */
+  .wg { position: relative; z-index: 1; padding: max(48px, 4.17vw) var(--grid-margin) max(32px, 3.1vw); font-family: 'Syne', var(--font-body); }   /* label 80px below the hairline */
   /* section head: label on the left edge, note set off from the card columns */
-  .wg__head { display: flex; align-items: baseline; margin: 0 0 max(28px, 2.6vw); }
-  .wg__label { flex: 0 0 auto; width: 25.1vw; font-family: 'Syne', var(--font-body); font-weight: 400; font-size: 15px; line-height: 1.3; letter-spacing: 0; margin: 0; color: var(--muted); }
+  .wg__head { display: flex; align-items: baseline; margin: 0 0 max(12px, 0.833vw); }   /* 16px above the cards */
+  .wg__label { flex: 0 0 auto; width: 25.1vw; font-family: 'Syne', var(--font-body); font-weight: 400; font-size: max(16px, 1.25vw); line-height: 1.2; letter-spacing: 0; margin: 0; color: #000; }   /* 24px, like Now / Past */
   .wg__note { margin: 0; font-family: var(--font-body); font-size: 15px; line-height: 1.5; white-space: pre-line; }   /* line breaks come from the text */
   .wg__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }   /* each card spans 2 of the 6 columns */
   /* 16:9 cover with the words on it (after cody.co.nz): tag top-left, title bottom-left */
   .wg__card {
     position: relative; display: block; aspect-ratio: 4 / 3;   /* Dribbble shot proportions */
-    border-radius: 8px; overflow: hidden; isolation: isolate;
+    overflow: hidden; isolation: isolate;
     text-decoration: none; color: #fff; background: var(--surface);
   }
   .wg__media { position: absolute; inset: 0; z-index: -2; transition: transform 0.8s cubic-bezier(0.32, 0.08, 0.24, 1); }
