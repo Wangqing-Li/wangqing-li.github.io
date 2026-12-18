@@ -12,7 +12,7 @@ tools: Figma · user research · funnel analysis · 3D configurator
 summary: Lincoln’s store app met people’s needs but kept few of them - only 3.6% of visitors ordered, and most never found the configurator. I redesigned the purchase journey end to end and made a real-time 3D configurator its centrepiece.
 tags: ['E-commerce', 'Mobile app', '3D configurator', 'User research']
 statement: "Lincoln Way is Lincoln’s *all-in-one digital store app* - from exploring the range to *buying a car online* and *booking a test drive*. For v2.0 we rebuilt the whole journey around a real-time 3D configurator, to *turn curious visitors into buyers* and *bring Lincoln to a younger generation*."
-credits: ['UX/UI design: Kengkeng Li', 'Team: Accenture × Lincoln China digital team']
+credits: ['UX/UI design: Wangqing Li', 'Team: Accenture × Lincoln China digital team']
 wechat: '#小程序://林肯之道/14bckkCqJzhKyfs'
 tint: '#ffd0bd'
 cover: /images/lincoln/cover-poster.jpg

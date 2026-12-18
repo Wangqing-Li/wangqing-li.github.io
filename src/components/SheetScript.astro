@@ -1,15 +1,18 @@
 ---
-// Case-study sheets: open with a FLIP from the card image, close back into it.
+// Case-study sheets.
+// Desktop: open with a FLIP from the card image, close back into it; × or Esc or a click on empty space closes.
+// Phone: the sheet rises from the bottom; tap the page above it, pull the handle (or the top of the
+// content) down, or use the browser's back button / edge swipe to close.
 ---
 <script>
-  // Opening: the card's image flies into the big image slot on the right
-  // (FLIP), the text column and the rest fade in. Closing reverses it.
   const EASE = 'cubic-bezier(0.32, 0.08, 0.24, 1)';
   const DUR = 650;
+  const phone = matchMedia('(max-width: 900px)');
   let current: HTMLElement | null = null;
 
   const cardMedia = (id: string) =>
     document.querySelector<HTMLElement>(`[data-media="${id}"], .pp__frame[data-open="${id}"]`);
+  const scroller = (sheet: HTMLElement) => sheet.querySelector<HTMLElement>('.sheet__scroll')!;
 
   const flip = (el: HTMLElement, from: DOMRect, reverse = false) => {
     const to = el.getBoundingClientRect();
@@ -20,65 +23,114 @@
     return el.animate(frames, { duration: DUR, easing: EASE, fill: 'both' });
   };
 
-  const open = (id: string) => {
+  const show = (id: string) => {
     const sheet = document.getElementById(`p-${id}`);
     if (!sheet) return false;
-    if (current && current !== sheet) { current.hidden = true; current.classList.remove('is-open'); }
+    if (current === sheet) return true;
+    if (current) { current.hidden = true; current.classList.remove('is-open'); }
     const source = cardMedia(id);
     const from = source?.getBoundingClientRect();
     sheet.hidden = false;
-    sheet.scrollTop = 0;
+    scroller(sheet).scrollTop = 0;
     document.documentElement.style.overflow = 'hidden';
-    const cover = sheet.querySelector<HTMLElement>('[data-flip]')!;
-    if (from && from.width && !current) {
+    const cover = sheet.querySelector<HTMLElement>('[data-flip]');
+    if (!phone.matches && cover && from && from.width && !current) {
       if (source) source.style.visibility = 'hidden';
       flip(cover, from).finished.then(() => { if (source) source.style.visibility = ''; });
     }
+    sheet.getBoundingClientRect();                       // start the phone slide-up from below
     requestAnimationFrame(() => sheet.classList.add('is-open'));
     current = sheet;
     sheet.focus({ preventScroll: true });
     return true;
   };
 
-  const close = () => {
+  const hide = () => {
     const sheet = current;
     if (!sheet) return;
     current = null;
-    const cover = sheet.querySelector<HTMLElement>('[data-flip]')!;
+    const panel = sheet.querySelector<HTMLElement>('.sheet__panel')!;
+    const cover = sheet.querySelector<HTMLElement>('[data-flip]');
     const target = cardMedia(sheet.dataset.id!);
     const r = target?.getBoundingClientRect();
-    sheet.classList.remove('is-open');
+    sheet.classList.remove('is-open', 'is-dragging');
+    panel.style.transform = '';
     const done = () => {
       sheet.hidden = true;
-      cover.getAnimations().forEach((a) => a.cancel());
+      cover?.getAnimations().forEach((a) => a.cancel());
       if (target) target.style.visibility = '';
       document.documentElement.style.overflow = '';
     };
-    if (r && r.bottom > 0 && r.top < innerHeight && sheet.scrollTop < 200) {
+    if (phone.matches) { setTimeout(done, 420); return; }
+    if (cover && r && r.bottom > 0 && r.top < innerHeight && scroller(sheet).scrollTop < 200) {
       if (target) target.style.visibility = 'hidden';
       flip(cover, r, true).finished.then(done);
     } else {
       setTimeout(done, 350);
     }
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   };
+
+  // Opening adds a history entry, so Back (or an edge swipe on a phone) closes the sheet
+  // instead of leaving the site. Closing by hand goes back through that entry.
+  const open = (id: string) => {
+    if (!document.getElementById(`p-${id}`)) return;
+    history.pushState({ sheet: id }, '', `#${id}`);
+    show(id);
+  };
+  const close = () => {
+    if (!current) return;
+    if (history.state?.sheet) history.back();          // popstate below hides it
+    else { hide(); history.replaceState(null, '', location.pathname + location.search); }
+  };
+  addEventListener('popstate', () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (id && document.getElementById(`p-${id}`)) show(id); else hide();
+  });
 
   document.addEventListener('click', (e) => {
     const t = e.target as HTMLElement;
-    if (t.closest('[data-close]')) { close(); return; }
-    // a click on empty space in an open sheet (not on a picture, text or link) closes it
-    if (current && current.contains(t) && t.matches('.sheet, .sheet__bg, .sheet__grid, .sheet__col, .sheet__words, .gallery, .gallery__row, .prose, .stats')) { close(); return; }
+    if (t.closest('[data-close]') || t.closest('.sheet__grab')) { close(); return; }
+    if (current && current.contains(t)) {
+      // the page behind (phone: the strip above the sheet) always closes it;
+      // on desktop so does any empty space around the text and pictures
+      if (t.matches('.sheet__bg')) { close(); return; }
+      if (!phone.matches && t.matches('.sheet__panel, .sheet__scroll, .sheet__grid, .sheet__txt, .sheet__pics, .gallery, .gallery__row, .prose, .stats')) { close(); return; }
+    }
     const a = t.closest<HTMLAnchorElement>('[data-open]');
     if (a && document.getElementById(`p-${a.dataset.open}`)) {
       e.preventDefault();
-      history.replaceState(null, '', `#${a.dataset.open}`);
       open(a.dataset.open!);
     }
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-  window.addEventListener('hashchange', () => {
-    const id = location.hash.slice(1);
-    if (id) open(id); else close();
+
+  // Phone: pull down to close - from the handle, or from the content when it is scrolled to the top.
+  let startY = 0, dy = 0, pulling = false, fromGrab = false;
+  document.addEventListener('touchstart', (e) => {
+    if (!current || !phone.matches) return;
+    const t = e.target as HTMLElement;
+    if (!current.querySelector('.sheet__panel')!.contains(t)) return;
+    fromGrab = !!t.closest('.sheet__grab');
+    if (!fromGrab && scroller(current).scrollTop > 0) return;
+    startY = e.touches[0].clientY; dy = 0; pulling = true;
+  }, { passive: true });
+  document.addEventListener('touchmove', (e) => {
+    if (!pulling || !current) return;
+    dy = e.touches[0].clientY - startY;
+    if (dy <= 0 && !fromGrab) { pulling = false; return; }  // scrolling up: leave it to the content
+    e.preventDefault();
+    current.classList.add('is-dragging');
+    current.querySelector<HTMLElement>('.sheet__panel')!.style.transform = `translateY(${Math.max(0, dy)}px)`;
+  }, { passive: false });
+  document.addEventListener('touchend', () => {
+    if (!pulling || !current) return;
+    pulling = false;
+    const panel = current.querySelector<HTMLElement>('.sheet__panel')!;
+    current.classList.remove('is-dragging');
+    if (dy > 110) close();
+    else panel.style.transform = '';
   });
-  if (location.hash) open(decodeURIComponent(location.hash.slice(1)));
+
+  // a link straight to a case study (…/#ford-hmi) opens it; Back then leaves as usual
+  if (location.hash) show(decodeURIComponent(location.hash.slice(1)));
 </script>

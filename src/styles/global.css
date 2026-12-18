@@ -27,6 +27,11 @@
   --gutter: clamp(20px, 4vw, 48px);
   --radius: 0;           /* pictures and videos have square corners */
 }
+/* phone grid: 4 columns, 12px margin, 8px gutter */
+@media (max-width: 760px) {
+  :root { --grid-margin: 12px; --grid-gap: 8px; }
+}
+
 
 :root { color-scheme: light; }
 

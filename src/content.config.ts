@@ -18,7 +18,10 @@ const projects = defineCollection({
     tools: z.string().optional(),
     summary: z.string(),                // short paragraph in the left column of the pop-up
     statement: z.string().optional(),   // big opening text of the case page; *words* in stars are highlighted
-    credits: z.array(z.string()).default([]), // e.g. 'UI/UE design: Kengkeng Li'
+    credits: z.array(z.string()).default([]), // e.g. 'UI/UE design: Wangqing Li'
+    // label / value table under the text (Team, Mentors ...); [name](url) makes a link.
+    // When set it replaces the credits lines, and the links become its last row.
+    info: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
     tags: z.array(z.string()).default([]), // small tags under the one-liner
     tint: z.string().optional(),        // page colour while this project is on screen
     cover: z.string().optional(),       // image path, e.g. /images/lincoln/cover.jpg (poster for a video)

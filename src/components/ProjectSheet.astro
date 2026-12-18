@@ -1,10 +1,11 @@
 ---
-// Full-screen case study on the site's layout grid (3 columns, 40px margin,
-// 20px gutter on the 1920 frame). Column 1 stays put: title, the opening
-// statement and credits. Columns 2–3 scroll: the cover film or image first,
-// more pictures, then the story. The cover flies in from the card.
+// Case study. Desktop: full screen on the 12-column grid (40px margin, 20px gutter
+// on the 1920 frame) - text on columns 2–5, pictures on 7–11, all scrolling together;
+// the cover flies in from the card. Phone: a sheet that rises from the bottom
+// (4 columns, 12px margin, 8px gutter) with the home page peeking above it.
 import { render } from 'astro:content';
 import Media from './Media.astro';
+import Row from './GalleryRow.astro';
 
 const { project } = Astro.props;
 const d = project.data;
@@ -21,44 +22,79 @@ const statement = esc(d.statement ?? d.summary)
 const credits = d.credits.length ? d.credits : [d.role, d.team, d.tools].filter(Boolean);
 // [words](url) in a credit line becomes a link
 const creditLine = (c: string) => esc(c).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+
+// Reading order on a phone: key text → first two picture rows → the story → the other pictures.
+// With no story, all pictures follow the text. A body that is only a photo credit
+// (*Photography: ...*) is not a story: it sits right under the last picture.
+const body = project.body?.trim() ?? '';
+const creditOnly = /^\*[^*\n]+\*$/.test(body);
+const story = !!body && !creditOnly;
+const lead = story ? d.gallery.slice(0, 2) : d.gallery;
+const rest = story ? d.gallery.slice(2) : [];
 ---
 <div class="sheet" id={`p-${project.id}`} data-id={project.id} role="dialog" aria-modal="true" tabindex="-1" aria-label={d.title} hidden>
   <div class="sheet__bg"></div>
+  <!-- desktop: a plain × in the top-right corner; phone: pull the handle down or tap the page above -->
+  <button class="sheet__x" type="button" data-close aria-label="Close">
+    <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
 
-  <div class="sheet__grid">
-    <aside class="sheet__words">
-      <h2 class="sheet__title">{d.title}</h2>
-      <p class="sheet__when">{d.year}{d.client ? ` · ${d.client}` : ''}</p>
-      <p class="sheet__statement" set:html={statement} />
+  <div class="sheet__panel">
+    <div class="sheet__grab" aria-hidden="true"><span></span></div>
+    <div class="sheet__scroll">
+      <div class="sheet__grid">
+        <!-- desktop: columns 2–5 -->
+        <div class="sheet__txt">
+          <header class="sheet__words">
+            <h2 class="sheet__title">{d.title}</h2>
+            <p class="sheet__when">{d.year}{d.client ? ` · ${d.client}` : ''}</p>
+            <p class="sheet__statement" set:html={statement} />
 
-      {d.tags.length > 0 && <div class="sheet__tags">{d.tags.map((t: string) => <span class="tag">{t}</span>)}</div>}
-      <p class="sheet__credits">{credits.map((c: string) => <span set:html={creditLine(c)} />)}</p>
-      {(d.link || d.wechat || d.links.length > 0) && (
-        <div class="sheet__links">
-          {d.link && <a href={d.link} target="_blank" rel="noopener">{d.linkLabel ?? 'More'} ↗</a>}
-          {d.links.map((l: { label: string; url: string }) => <a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}
-          {d.wechat && <button type="button" data-copy={d.wechat} data-done="Link copied - paste it in WeChat ✓">Open in WeChat ↗</button>}
+            {d.tags.length > 0 && <div class="sheet__tags">{d.tags.map((t: string) => <span class="tag">{t}</span>)}</div>}
+            {d.info.length > 0 ? (
+              <dl class="sheet__info">
+                {d.info.map((r: { label: string; value: string }) => (<><dt>{r.label}</dt><dd set:html={creditLine(r.value).replace(/\n/g, '<br />')} /></>))}
+                {(d.link || d.links.length > 0) && (<>
+                  <dt>Links</dt>
+                  <dd class="sheet__info-links">
+                    {d.link && <a href={d.link} target="_blank" rel="noopener">{d.linkLabel ?? 'More'} ↗</a>}
+                    {d.links.map((l: { label: string; url: string }) => <a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}
+                  </dd>
+                </>)}
+              </dl>
+            ) : (
+              <p class="sheet__credits">{credits.map((c: string) => <span set:html={creditLine(c)} />)}</p>
+            )}
+            {d.info.length === 0 && (d.link || d.wechat || d.links.length > 0) && (
+              <div class="sheet__links">
+                {d.link && <a href={d.link} target="_blank" rel="noopener">{d.linkLabel ?? 'More'} ↗</a>}
+                {d.links.map((l: { label: string; url: string }) => <a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}
+                {d.wechat && <button type="button" data-copy={d.wechat} data-done="Link copied - paste it in WeChat ✓">Open in WeChat ↗</button>}
+              </div>
+            )}
+          </header>
+          {story && <div class="prose sheet__story"><Content /></div>}
         </div>
-      )}
-    </aside>
 
-    <div class="sheet__col">
-      {d.gallery.length > 0 ? (
-        <div class="gallery">
-          {d.gallery.map((row: { src: string; poster?: string; alt: string }[], i: number) => (
-            <div class={`gallery__row gallery__row--${row.length}`} data-flip={i === 0 ? '' : undefined}>
-              {row.map((m) => m.src.endsWith('.mp4')
-                ? <video src={m.src} poster={m.poster} autoplay muted loop playsinline aria-label={m.alt}></video>
-                : <img src={m.src} alt={m.alt} loading={i < 2 ? 'eager' : 'lazy'} />)}
+        <!-- desktop: columns 7–11 -->
+        <div class="sheet__pics">
+          {d.gallery.length > 0 ? (
+            <div class="gallery sheet__lead">
+              {lead.map((row, i: number) => <Row row={row} first={i === 0} eager />)}
             </div>
-          ))}
+          ) : (
+            <div class="sheet__cover sheet__lead" data-flip>
+              <Media style={d.coverStyle} src={d.cover} video={d.video} alt={d.title} ratio="4 / 3" caption={d.coverStyle === 'turbid' ? 'Photos coming soon' : undefined} />
+            </div>
+          )}
+          {rest.length > 0 && (
+            <div class="gallery sheet__rest">
+              {rest.map((row) => <Row row={row} />)}
+            </div>
+          )}
+          {creditOnly && <div class="prose sheet__photo"><Content /></div>}
         </div>
-      ) : (
-        <div class="sheet__cover" data-flip>
-          <Media style={d.coverStyle} src={d.cover} video={d.video} alt={d.title} ratio="4 / 3" caption={d.coverStyle === 'turbid' ? 'Photos coming soon' : undefined} />
-        </div>
-      )}
-      {project.body?.trim() && <div class="prose"><Content /></div>}
+      </div>
     </div>
   </div>
 </div>
@@ -76,34 +112,34 @@ const creditLine = (c: string) => esc(c).replace(/\[([^\]]+)\]\((https?:[^)\s]+)
 </script>
 
 <style>
-  .sheet {
-    position: fixed; inset: 0; z-index: 60;
-    overflow-y: auto; overscroll-behavior: contain;
-  }
+  .sheet { position: fixed; inset: 0; z-index: 60; outline: none; }
   .sheet[hidden] { display: none; }
   .sheet__bg {
     position: fixed; inset: 0; opacity: 0;
-    /* the page stays visible behind, blurred; a click on any empty space closes the sheet */
-    background: color-mix(in srgb, var(--page-bg, var(--bg)) 80%, transparent);
-    -webkit-backdrop-filter: blur(24px) saturate(1.1); backdrop-filter: blur(24px) saturate(1.1);
+    /* desktop: plain white over the page; a click on any empty space closes the sheet */
+    background: var(--bg);
   }
-  .sheet { outline: none; }
+  .sheet__x {
+    position: fixed; z-index: 3; top: max(24px, 2.4vw); right: var(--grid-margin);
+    width: max(24px, 1.46vw); height: max(24px, 1.46vw); padding: 0;
+    border: 0; background: none; color: var(--ink); cursor: pointer;
+    opacity: 0; transition: opacity 0.3s, transform 0.3s;
+  }
+  .sheet__x:hover { transform: rotate(90deg); }
+  .sheet__panel { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; }
+  .sheet__grab { display: none; }
+  .sheet__scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 
-  /* the site grid: 6 columns, 40px margin, 40px gutter on the 1920 frame */
+  /* the site grid: 12 columns, 40px margin, 20px gutter on the 1920 frame; everything scrolls together */
   .sheet__grid {
-    position: relative; z-index: 1;
-    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
-    column-gap: var(--grid-gap); padding: 0 var(--grid-margin);
+    position: relative;
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start;
+    column-gap: var(--grid-gap); padding: 8.33vw var(--grid-margin) max(40px, 4.17vw);   /* 160px down, room for the × */
   }
+  .sheet__txt { grid-column: 2 / span 4; min-width: 0; }
+  .sheet__pics { grid-column: 7 / span 5; min-width: 0; display: grid; gap: var(--grid-gap); }
+  .sheet__words { opacity: 0; transform: translateY(12px); }
 
-  /* column 1: stays on screen while the pictures scroll */
-  .sheet__words {
-    grid-column: 1 / span 2;
-    position: sticky; top: 0; align-self: start;
-    max-height: 100vh; overflow-y: auto; scrollbar-width: none;
-    padding: var(--grid-margin) 2vw var(--grid-margin) 0;
-    opacity: 0; transform: translateY(12px);
-  }
   .sheet__title { font-family: 'Syne', var(--font-display); font-weight: 500; font-size: 24px; line-height: 1.15; letter-spacing: -0.01em; margin: 0; }
   .sheet__when { color: var(--muted); font-size: 15px; line-height: 1.45; margin: 6px 0 28px; }
   .sheet__statement { font-size: 15px; line-height: 1.55; margin: 0 0 28px; }
@@ -118,28 +154,40 @@ const creditLine = (c: string) => esc(c).replace(/\[([^\]]+)\]\((https?:[^)\s]+)
   .sheet__credits :global(a:hover) { color: var(--ink); }  /* an empty credit line is a small gap, e.g. before the mentors */
   .sheet__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 28px; }
   .sheet__tags :global(.tag) { font-size: 10.5px; padding: 4px 9px; }
+  /* label / value table (after the reference): label in grey, value in ink, links underlined */
+  .sheet__info { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); column-gap: 16px; row-gap: 8px; margin: 0; font-size: 15px; line-height: 1.55; }
+  .sheet__info dt { color: var(--muted); }
+  .sheet__info dd { margin: 0; color: var(--ink); }
+  .sheet__info :global(a) { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .sheet__info :global(a:hover) { color: var(--accent); }
+  .sheet__info-links { display: grid; justify-items: start; }
   .sheet__links { display: grid; justify-items: start; gap: 0; margin: 12px 0 0; }  /* sits right under the credits, same line spacing */
   .sheet__links a, .sheet__links button { font: inherit; font-size: 15px; line-height: 1.55; color: var(--muted); text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; }
   .sheet__links a:hover, .sheet__links button:hover { color: var(--ink); }
 
-  /* columns 2–3: pictures first, the story after them */
-  .sheet__col { grid-column: 3 / span 4; padding: var(--grid-margin) 0; min-width: 0; }  /* the same 40px margin at the top and the bottom */
+
   .sheet__cover { transform-origin: 0 0; will-change: transform; }
-  /* the picture gallery: tight gaps, one or two pictures a row */
-  .gallery { display: grid; gap: 12px; }
-  .gallery__row { display: grid; gap: 12px; }
-  .gallery__row--2 { grid-template-columns: 1fr 1fr; }
-  .gallery__row--3 { grid-template-columns: 1fr 1fr 1fr; }
-  .gallery__row[data-flip] { transform-origin: 0 0; will-change: transform; }
-  .gallery img, .gallery video { display: block; width: 100%; height: auto; border-radius: var(--radius); background: #000; }
-  .gallery + .prose { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
-  /* a body that is only a photo credit sits right under the last picture, no divider */
-  .gallery + .prose:has(> p:only-child > em:only-child) { margin-top: 10px; padding-top: 0; border-top: 0; }
+  /* the picture gallery: one, two or three pictures a row */
+  .gallery { display: grid; gap: var(--grid-gap); }
+  .gallery :global(.gallery__row) { display: grid; gap: var(--grid-gap); }
+  .gallery :global(.gallery__row--2) { grid-template-columns: 1fr 1fr; }
+  .gallery :global(.gallery__row--3) { grid-template-columns: 1fr 1fr 1fr; }
+  .gallery :global(.gallery__row[data-flip]) { transform-origin: 0 0; will-change: transform; }
+  .gallery :global(img), .gallery :global(video) { display: block; width: 100%; height: auto; border-radius: var(--radius); background: #000; }
+  .sheet__rest { opacity: 0; transition: opacity 0.5s 0.3s; }
+  .sheet.is-open .sheet__rest { opacity: 1; }
+
+  /* the story sits under the text on desktop */
+  .prose.sheet__story { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--line); }   /* hairline: 40px above, 40px below */
+  /* a photo credit sits right under the last picture */
+  .sheet__photo { margin-top: calc(10px - var(--grid-gap)); }
 
   .prose { opacity: 0; transform: translateY(24px); padding-top: 4px; }
-  .prose :global(h2) { font: inherit; font-size: 15px; line-height: 1.55; font-weight: 600; color: var(--ink); margin: 48px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+  /* chapter titles: quiet, grey, Syne; no divider line */
+  .prose :global(h2) { font-family: 'Syne', var(--font-display); font-weight: 400; font-size: 15px; line-height: 1.4; color: var(--muted); margin: 40px 0 12px; padding: 0; border: 0; }
+  .prose :global(h2:first-child) { margin-top: 0; }
   .prose :global(h3) { font-family: 'Syne', var(--font-display); font-weight: 500; font-size: 18px; margin: 28px 0 6px; }
-  .prose :global(p), .prose :global(li) { color: var(--ink-2); max-width: 640px; font-size: 15px; line-height: 1.55; }
+  .prose :global(p), .prose :global(li) { color: var(--ink); margin: 0 0 8px; max-width: 640px; font-size: 15px; line-height: 1.55; }
   .prose :global(ul), .prose :global(ol) { max-width: 640px; }
   .prose :global(p:has(img)), .prose :global(p:has(video)) { max-width: none; }
   .prose :global(video) { display: block; width: 100%; border-radius: var(--radius); margin: var(--grid-gap) 0 8px; background: #000; }
@@ -147,7 +195,7 @@ const creditLine = (c: string) => esc(c).replace(/\[([^\]]+)\]\((https?:[^)\s]+)
   .prose :global(.gallery--2) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .prose :global(.gallery img) { margin: 0; aspect-ratio: 2 / 3; object-fit: cover; }
   .prose :global(img) { width: 100%; border-radius: var(--radius); margin: var(--grid-gap) 0 8px; background: var(--surface); }
-  .prose :global(p > em:only-child) { display: block; font-style: normal; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  .sheet__photo :global(p > em:only-child) { display: block; font-style: normal; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
   .prose :global(blockquote) { margin: 36px 0; padding-left: 18px; border-left: 2px solid var(--accent); font-family: var(--font-display); font-size: 22px; line-height: 1.3; max-width: 640px; }
   .prose :global(.stats) { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--grid-gap); margin: 36px 0; max-width: none; }
   .prose :global(.stats div) { border-top: 1px solid var(--line); padding-top: 12px; color: var(--ink-2); font-size: 15px; }
@@ -157,14 +205,38 @@ const creditLine = (c: string) => esc(c).replace(/\[([^\]]+)\]\((https?:[^)\s]+)
   .prose :global(.stats strong) { display: block; font-family: 'Syne', var(--font-display); font-weight: 500; font-size: 36px; letter-spacing: -0.03em; color: var(--accent); }
   .prose :global(.todo) { background: #fff3b8; color: #3a3000; padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); font-size: 12.5px; }
 
+
   /* open state (set by script) */
   .sheet.is-open .sheet__bg { opacity: 1; transition: opacity 0.45s cubic-bezier(0.32, 0.08, 0.24, 1); }
+  .sheet.is-open .sheet__x { opacity: 1; transition: opacity 0.4s 0.2s, transform 0.3s; }
   .sheet.is-open .sheet__words { opacity: 1; transform: none; transition: opacity 0.5s 0.25s cubic-bezier(0.32, 0.08, 0.24, 1), transform 0.5s 0.25s cubic-bezier(0.32, 0.08, 0.24, 1); }
   .sheet.is-open .prose { opacity: 1; transform: none; transition: opacity 0.6s 0.4s cubic-bezier(0.32, 0.08, 0.24, 1), transform 0.6s 0.4s cubic-bezier(0.32, 0.08, 0.24, 1); }
 
+  /* --- phone and small tablet: a sheet that rises from the bottom, one column --- */
   @media (max-width: 900px) {
-    .sheet__grid { grid-template-columns: minmax(0, 1fr); padding: 0 20px; }
-    .sheet__words { grid-column: 1; position: relative; max-height: none; overflow: visible; padding: 80px 0 0; }
-    .sheet__col { grid-column: 1; padding-top: 32px; }
+    .sheet__bg { background: rgba(0, 0, 0, 0.32); }
+    .sheet__x { display: none; }
+    .sheet__panel {
+      top: 44px; background: var(--bg);
+      border-radius: 12px 12px 0 0; box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.12);
+      transform: translateY(100%); transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .sheet.is-open .sheet__panel { transform: none; }
+    .sheet.is-dragging .sheet__panel { transition: none; }
+    .sheet__grab { display: grid; place-items: center; flex: 0 0 22px; cursor: grab; touch-action: none; }
+    .sheet__grab span { width: 36px; height: 5px; border-radius: 3px; background: rgba(0, 0, 0, 0.18); }
+
+    /* key text → first two picture rows → story → the other pictures */
+    .sheet__grid { display: flex; flex-direction: column; gap: var(--grid-gap); padding: 16px var(--grid-margin) 48px; }
+    .sheet__txt, .sheet__pics { display: contents; }
+    .sheet__words { order: 1; margin-bottom: 16px; }
+    .sheet__lead { order: 2; }
+    .prose.sheet__story { order: 3; margin: 32px 0 0; padding-top: 40px; }   /* 40px under the hairline, as on desktop */
+    .sheet__rest { order: 4; }
+    .sheet__photo { order: 5; margin-top: 2px; }
+    .sheet__title { font-size: 20px; }
+    .sheet__story :global(p), .sheet__story :global(li), .sheet__story :global(h2) { font-size: 16px; }
+    .sheet__words, .prose { transform: none; }
+    .prose :global(.stats strong) { font-size: 26px; }
   }
 </style>

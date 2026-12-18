@@ -12,7 +12,10 @@ tools: Figma · design system · physical HMI test bench
 summary: Ford’s first-generation head unit was slow and drew constant complaints, while EV makers shipped new experiences with every update. I led the instrument-cluster design for Redwood 2.0 end to end - from UX strategy to the design system - and tested it on real hardware.
 tags: ['Automotive HMI', '12.3-inch instrument cluster', 'Design system', 'Physical HMI test bench']
 statement: "Redwood 2.0 is Ford’s next-generation in-car system, built as one HMI language with *Ford North America*. The *542 programme (the new Mondeo)* was its lead project and became the benchmark for Ford and Lincoln vehicle lines. Our team carried it from early 2024. I designed the 12.3-inch instrument cluster, from UX strategy to design system.\nTwo themes: dark and light."
-credits: ['Kengkeng Li _ UI/UE design', 'Zijian Li _ Team lead', 'Roxane Ma _ Client lead']
+info:
+  - { label: 'Role', value: 'UI/UE design' }
+  - { label: 'Team lead', value: 'Zijian Li' }
+  - { label: 'Client lead', value: 'Roxane Ma' }
 tint: '#ecdcab'
 cover: /images/ford/cover-poster.jpg
 video: /video/ford-hmi-cover.mp4

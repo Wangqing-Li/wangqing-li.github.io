@@ -80,10 +80,10 @@ const lastYear = (y: string) => (String(y).match(/\d{4}/g) ?? [String(y)]).pop()
   }
 
   @media (max-width: 900px) {
-    .wg { padding: 32px 20px; }
+    .wg { padding: 32px var(--grid-margin); }
     .wg__head { flex-direction: column; gap: 6px; padding-left: 0; }
     .wg__label { width: auto; }
     .wg__note { white-space: normal; }
-    .wg__grid { grid-template-columns: 1fr; gap: 28px; }
+    .wg__grid { grid-template-columns: 1fr; gap: var(--grid-gap); }
   }
 </style>

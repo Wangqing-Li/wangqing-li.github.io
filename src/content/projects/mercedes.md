@@ -9,7 +9,7 @@ client: Mercedes-Benz × Publicis
 role: UI/UX Designer
 summary: Interaction and visual design for Mercedes-Benz China’s official website and online purchase platform - homepage, configurator and mobile - following the global brand guidelines.
 statement: "The digital front door of Mercedes-Benz in China: the official website, where people *meet the brand*, joined up with an online store where they can *configure, reserve and buy a car*. I designed the interaction and visuals across both, on desktop and mobile, *within the global brand guidelines* - so the step from inspiration to purchase feels like *one seamless journey*."
-credits: ['UI/UX design: Kengkeng Li', 'Agency: Publicis']
+credits: ['UI/UX design: Wangqing Li', 'Agency: Publicis']
 tags: ['Website', 'E-commerce', 'Purchase journey', 'Responsive']
 tint: '#f7c6dc'
 hasPage: false   # card links straight to the official site for now; set true to open the case sheet

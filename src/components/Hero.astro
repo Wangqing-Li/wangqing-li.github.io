@@ -97,9 +97,9 @@ const past = [
   .home__hi-text { font-size: max(15px, 1.25vw); line-height: 1.2; color: var(--brown); white-space: nowrap; margin-bottom: 0.6vw; }
   .home__hi-rule { width: 100%; height: max(3px, 0.21vw); background: var(--orange); }   /* 4px */
 
-  /* --- phone: 4 columns, 20px margin; everything stacks --- */
+  /* --- phone: 4 columns, 12px margin; everything stacks --- */
   @media (max-width: 760px) {
-    .home { height: auto; min-height: 0; padding: 112px 20px 0; }
+    .home { height: auto; min-height: 0; padding: 112px var(--grid-margin) 0; }
     .home__cv {
       position: relative; top: auto; left: auto; right: auto;
       grid-template-columns: 22% 1fr; row-gap: 22px; font-size: 16px; line-height: 1.3;
