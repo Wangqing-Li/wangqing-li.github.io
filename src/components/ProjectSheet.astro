@@ -240,6 +240,7 @@ const rest = d.gallery.slice(2);
     .sheet__rest { order: 4; }
     .prose.sheet__story { order: 5; margin: 32px 0 0; padding-top: 40px; }   /* 40px under the hairline, as on desktop */
     .sheet__photo { order: 6; margin-top: 2px; }
+    .gallery :global(.gallery__row--2), .gallery :global(.gallery__row--3) { grid-template-columns: 1fr; }   /* phone: one picture a row */
     .sheet__title { font-size: 20px; }
     .sheet__story :global(p), .sheet__story :global(li), .sheet__story :global(h2) { font-size: 16px; }
     .sheet__words, .prose { transform: none; }
